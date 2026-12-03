@@ -10,6 +10,15 @@ namespace VEIL.Core
 
         public static readonly HashSet<string> DiscoveredRegions = new HashSet<string>();
 
+        /// <summary>Restores discovery state from a save file.</summary>
+        public static void RestoreDiscoveredRooms(string[] rooms)
+        {
+            DiscoveredRegions.Clear();
+            if (rooms == null) return;
+            foreach (var room in rooms)
+                if (!string.IsNullOrEmpty(room)) DiscoveredRegions.Add(room);
+        }
+
         public void RegisterRegionDiscovery(string sceneName)
         {
             if (string.IsNullOrEmpty(sceneName) || sceneName == "Bootstrap") return;

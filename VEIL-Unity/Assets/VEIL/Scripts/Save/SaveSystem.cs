@@ -11,11 +11,53 @@ namespace VEIL.Save
     public class SaveSystem
     {
         public const int CurrentSchema = 1;
+        public const int SlotCount = 3;
+
+        /// <summary>Slot 0 keeps the legacy file name so old saves migrate without loss.</summary>
+        public static string SlotFileName(int slot) =>
+            slot <= 0 ? "veil_save.json" : $"veil_save_slot{slot}.json";
+
+        public static SaveSystem CreateForSlot(int slot) =>
+            new SaveSystem(SlotFileName(slot), CurrentSchema);
+
+        /// <summary>Header-only snapshot of one save slot for slot-select UI.</summary>
+        public readonly struct SlotSummary
+        {
+            public readonly int Slot;
+            public readonly bool HasSave;
+            public readonly long SavedAtUnix;
+            public readonly string SceneName;
+            public readonly int EchoShards;
+
+            public SlotSummary(int slot, bool hasSave, long savedAtUnix, string sceneName, int echoShards)
+            {
+                Slot = slot; HasSave = hasSave; SavedAtUnix = savedAtUnix;
+                SceneName = sceneName; EchoShards = echoShards;
+            }
+        }
+
+        /// <summary>Reads a slot's save purely from disk (no instance needed).</summary>
+        public static SlotSummary ReadSlotSummary(int slot)
+        {
+            string path = Path.Combine(Application.persistentDataPath, SlotFileName(slot));
+            try
+            {
+                if (!File.Exists(path)) return new SlotSummary(slot, false, 0, null, 0);
+                var data = SaveCodec.Decode(File.ReadAllText(path));
+                if (data == null) return new SlotSummary(slot, false, 0, null, 0);
+                return new SlotSummary(slot, true, data.savedAtUnix, data.sceneName, data.echoShards);
+            }
+            catch
+            {
+                return new SlotSummary(slot, false, 0, null, 0);
+            }
+        }
 
         private readonly string _fileName;
         private readonly int _schema;
         private string FullPath => Path.Combine(Application.persistentDataPath, _fileName);
         private string BackupPath => FullPath + ".bak";
+        public string FileName => _fileName;
 
         public bool IsLoading { get; private set; }
         public event Action Saved;

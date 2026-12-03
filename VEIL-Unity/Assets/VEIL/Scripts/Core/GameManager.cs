@@ -57,6 +57,7 @@ namespace VEIL.Core
         private void Update()
         {
             VEIL.Input.VeilInput.Tick();
+            Combat.CombatFeedback.Tick();
             if (VEIL.Input.VeilInput.PausePressed)
             {
                 if (State.Current == GameStateId.Playing || State.Current == GameStateId.BossFight) Pause();
@@ -85,6 +86,8 @@ namespace VEIL.Core
             EchoShards = 0;
             BossDefeated = false;
             Checkpoint = new Vector2(0f, 0.5f);
+            Core.VeilJournal.Clear();
+            RestoreDiscoveredRooms(null);
             Save.Delete();
             State.SetState(GameStateId.Playing);
             SceneFlow.LoadScene(firstScene);
@@ -99,6 +102,8 @@ namespace VEIL.Core
                 EchoShards = data.echoShards;
                 BossDefeated = data.bossDefeated;
                 Checkpoint = new Vector2(data.checkpointX, data.checkpointY);
+                Core.VeilJournal.LoadFrom(data.journalRecords);
+                RestoreDiscoveredRooms(data.discoveredRooms);
                 State.SetState(GameStateId.Playing);
                 SceneFlow.LoadScene(data.sceneName);
             }
@@ -118,6 +123,8 @@ namespace VEIL.Core
                 checkpointY = Checkpoint.y,
                 echoShards = EchoShards,
                 bossDefeated = BossDefeated,
+                journalRecords = Core.VeilJournal.ToSaveArray(),
+                discoveredRooms = new System.Collections.Generic.List<string>(DiscoveredRegions).ToArray(),
                 savedAtUnix = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
             };
             Save.Save(data);

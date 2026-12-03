@@ -21,7 +21,22 @@ namespace VEIL.Combat
         public event Action Died;
         public event Action InvulnerabilityEnded;
 
+        private readonly System.Collections.Generic.Dictionary<DamageType, float> _typeMultipliers
+            = new System.Collections.Generic.Dictionary<DamageType, float>();
+        private System.Func<DamageInfo, DamageInfo> _damageModifier;
         private float _invulnTimer;
+
+        /// <summary>Sets a per-type damage multiplier (e.g. 1.5 = weak to Echo).</summary>
+        public void SetTypeMultiplier(DamageType type, float multiplier)
+        {
+            _typeMultipliers[type] = Mathf.Clamp(multiplier, 0f, 10f);
+        }
+
+        /// <summary>Optional state-driven modifier (e.g. boss vulnerability windows).</summary>
+        public void SetDamageModifier(System.Func<DamageInfo, DamageInfo> modifier)
+        {
+            _damageModifier = modifier;
+        }
 
         private void Awake()
         {
@@ -42,8 +57,14 @@ namespace VEIL.Combat
         {
             if (IsDead || IsInvulnerable) return false;
             if (info.SourceTeam == team) return false;
-            Current = Mathf.Max(0, Current - Mathf.Max(1, info.Amount));
-            Damaged?.Invoke(info, Current);
+            var modified = _damageModifier != null ? _damageModifier(info) : info;
+            if (_typeMultipliers.TryGetValue(modified.Type, out float multiplier) &&
+                !Mathf.Approximately(multiplier, 1f))
+            {
+                modified = modified.Scaled(multiplier);
+            }
+            Current = Mathf.Max(0, Current - Mathf.Max(1, modified.Amount));
+            Damaged?.Invoke(modified, Current);
             if (Current <= 0)
             {
                 Died?.Invoke();

@@ -44,6 +44,14 @@ namespace VEIL.Player
             }
             attackHitbox.Team = Team.Player;
             attackHitbox.Deactivate();
+            attackHitbox.HitLanded += OnHitLanded;
+        }
+
+        private void OnHitLanded(DamageInfo info, Combat.Hurtbox hurtbox)
+        {
+            _landedCount++;
+            CombatFeedback.PlayImpact(hurtbox.transform.position, info, ComboIndex >= comboDamage.Length - 1);
+            AttackLanded?.Invoke(ComboIndex);
         }
 
         public void RequestAttack()
@@ -54,8 +62,11 @@ namespace VEIL.Player
             _phase = 1;
             _phaseTimer = startup;
             AttackStarted?.Invoke(ComboIndex);
+            _landedCount = 0;
+            Audio.VeilAudioManager.Play("attack");
             attackHitbox.Damage = Mathf.RoundToInt(comboDamage[ComboIndex]);
             attackHitbox.Knockback = new Vector2(5f + ComboIndex * 2f, 2.5f);
+            attackHitbox.DamageType = DamageType.Physical;
         }
 
         private void Update()

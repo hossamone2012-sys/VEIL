@@ -145,6 +145,9 @@ MonoBehaviour:
   phases: []
   bossTitle: UNKNOWN WARDEN
   bossSubtitle: 
+  vulnerabilityHitThreshold: 6
+  vulnerabilitySeconds: 2.2
+  vulnerabilityDamageMultiplier: 1.5
   tideHeight: 3.2
   pullStrength: 4.5
   rippleRadius: 6.5

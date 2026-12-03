@@ -301,6 +301,8 @@ namespace VEIL.Player
         private bool TryDash()
         {
             if (!DashUnlocked || IsDashing || _dashCooldownTimer > 0f) return false;
+            var energy = GetComponent<PlayerEnergy>();
+            if (energy != null && !energy.TrySpendDash()) return false;
             float dirX = Mathf.Abs(_moveInput.x) > 0.1f ? Mathf.Sign(_moveInput.x) : Facing;
             _dashDirection = new Vector2(dirX, 0f);
             Facing = dirX > 0f ? 1 : -1;

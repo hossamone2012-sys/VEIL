@@ -15,6 +15,10 @@ namespace VEIL.Combat
         public int Damage { get => damage; set => damage = Mathf.Max(0, value); }
         public Vector2 Knockback { get => knockback; set => knockback = value; }
         public Team Team { get => team; set => team = value; }
+        public DamageType DamageType { get; set; } = DamageType.Physical;
+
+        /// <summary>Raised once per landed hit with the resolved damage event.</summary>
+        public event System.Action<DamageInfo, Hurtbox> HitLanded;
 
         private readonly System.Collections.Generic.HashSet<Collider2D> _alreadyHit = new();
         private Collider2D _collider;
@@ -60,9 +64,10 @@ namespace VEIL.Combat
             var ownerBody = GetComponentInParent<Rigidbody2D>();
             float dir = ownerBody != null && ownerBody.position.x > hurtbox.transform.position.x ? -1f : 1f;
             var info = new DamageInfo(damage, new Vector2(knockback.x * dir, knockback.y),
-                transform.position, team, ownerBody != null ? ownerBody.GetInstanceID() : 0);
+                transform.position, team, ownerBody != null ? ownerBody.GetInstanceID() : 0, DamageType);
             hurtbox.Receive(info);
             _alreadyHit.Add(other);
+            HitLanded?.Invoke(info, hurtbox);
         }
     }
 }

@@ -145,6 +145,9 @@ MonoBehaviour:
   phases: []
   bossTitle: UNKNOWN WARDEN
   bossSubtitle: 
+  vulnerabilityHitThreshold: 6
+  vulnerabilitySeconds: 2.2
+  vulnerabilityDamageMultiplier: 1.5
   pulseRadius: 6
   wellRadius: 4.5
   sweepSpeed: 13

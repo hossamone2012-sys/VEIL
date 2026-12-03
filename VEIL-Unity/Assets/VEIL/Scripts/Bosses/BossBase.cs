@@ -25,9 +25,14 @@ namespace VEIL.Bosses
         [SerializeField] protected List<PhaseConfig> phases = new();
         [SerializeField] protected string bossTitle = "UNKNOWN WARDEN";
         [SerializeField] protected string bossSubtitle = "";
+        [Header("Vulnerability Window")]
+        [SerializeField] private int vulnerabilityHitThreshold = 6;
+        [SerializeField] private float vulnerabilitySeconds = 2.2f;
+        [SerializeField] private float vulnerabilityDamageMultiplier = 1.5f;
 
         public int PhaseIndex { get; protected set; }
         public bool Engaged { get; protected set; }
+        public bool IsVulnerable { get; private set; }
         public Health HealthComponent { get; protected set; }
         public string BossTitle => bossTitle;
         public string BossSubtitle => bossSubtitle;
@@ -47,6 +52,8 @@ namespace VEIL.Bosses
             HealthComponent = GetComponent<Health>();
             HealthComponent.SetTeam(Team.Enemy);
             HealthComponent.Died += OnDefeated;
+            HealthComponent.Damaged += OnBossDamaged;
+            HealthComponent.SetDamageModifier(ApplyVulnerabilityModifier);
             PhaseEntered += OnPhaseAudio;
             if (phases.Count == 0)
             {
@@ -80,8 +87,42 @@ namespace VEIL.Bosses
             Audio.VeilAudioManager.Play("boss_phase", transform.position);
         }
 
+        private DamageInfo ApplyVulnerabilityModifier(DamageInfo info)
+        {
+            return IsVulnerable ? info.Scaled(vulnerabilityDamageMultiplier) : info;
+        }
+
+        private void OnBossDamaged(DamageInfo info, int remaining)
+        {
+            if (!Engaged || IsVulnerable || HealthComponent.IsDead) return;
+            _hitsSinceVulnerable++;
+            if (_hitsSinceVulnerable >= vulnerabilityHitThreshold) EnterVulnerability();
+        }
+
+        private int _hitsSinceVulnerable;
+        private float _vulnerabilityTimer;
+
+        private void EnterVulnerability()
+        {
+            IsVulnerable = true;
+            _hitsSinceVulnerable = 0;
+            _vulnerabilityTimer = vulnerabilitySeconds;
+            var sprite = GetComponentInChildren<SpriteRenderer>();
+            if (sprite != null) Core.VeilTweens.Flash(sprite, new Color(0.4f, 0.95f, 1f, 1f), vulnerabilitySeconds * 0.4f);
+            Core.GameEvents.RaiseBossPhaseChanged(PhaseIndex + 1);
+            Telegraphed?.Invoke("VULNERABLE");
+        }
+
+        private void TickVulnerability()
+        {
+            if (!IsVulnerable) return;
+            _vulnerabilityTimer -= Time.deltaTime;
+            if (_vulnerabilityTimer <= 0f) IsVulnerable = false;
+        }
+
         protected virtual void Update()
         {
+            TickVulnerability();
             if (!Engaged || HealthComponent.IsDead) return;
             CheckPhaseTransition();
             if (ExecutingAttack) return;

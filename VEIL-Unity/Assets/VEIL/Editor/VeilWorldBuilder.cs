@@ -828,6 +828,7 @@ namespace VEIL.EditorTools
             var shards = CreateLabel(canvasGo.transform, "0 / 3", 26, new Color(0.5f, 0.95f, 1f), new Vector2(-620, 415), TextAnchor.MiddleLeft, 300);
             var objective = CreateLabel(canvasGo.transform, spec.objective, 22, new Color(0.85f, 0.88f, 1f), new Vector2(0, 460), TextAnchor.MiddleCenter, 800);
             var ability = CreateLabel(canvasGo.transform, "L-SHIFT: LIGHT PULSE", 18, new Color(0.7f, 0.8f, 0.95f), new Vector2(-620, 370), TextAnchor.MiddleLeft, 420);
+            var energy = CreateLabel(canvasGo.transform, "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500", 20, new Color(0.65f, 0.85f, 1f), new Vector2(-620, 335), TextAnchor.MiddleLeft, 300);
 
             var bossBarGo = new GameObject("BossBar", typeof(Image), typeof(Slider));
             bossBarGo.transform.SetParent(canvasGo.transform, false);
@@ -849,6 +850,7 @@ namespace VEIL.EditorTools
             SetPrivateField(hud, "shardsLabel", shards);
             SetPrivateField(hud, "objectiveLabel", objective);
             SetPrivateField(hud, "abilityLabel", ability);
+            SetPrivateField(hud, "energyLabel", energy);
             SetPrivateField(hud, "bossBar", slider);
             SetPrivateField(hud, "bossNameLabel", bossName);
         }

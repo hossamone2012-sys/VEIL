@@ -14,7 +14,9 @@ namespace VEIL.Gameplay
             var dialogue = FindFirstObjectByType<UI.DialogueUI>();
             if (dialogue == null) return;
             var loc = Localization.LocalizationManager.Instance;
-            dialogue.Show(new UI.DialogueLine(speakerKey, loc.Get(localizationKey)));
+            string text = loc.Get(localizationKey);
+            dialogue.Show(new UI.DialogueLine(speakerKey, text));
+            Core.VeilJournal.Record("memory_" + localizationKey, text);
         }
     }
 

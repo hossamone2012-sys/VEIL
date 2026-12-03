@@ -11,6 +11,7 @@ namespace VEIL.UI
         [SerializeField] private Text shardsLabel;
         [SerializeField] private Text objectiveLabel;
         [SerializeField] private Text abilityLabel;
+        [SerializeField] private Text energyLabel;
         [SerializeField] private Slider bossBar;
         [SerializeField] private Text bossNameLabel;
 
@@ -42,6 +43,17 @@ namespace VEIL.UI
             }
             if (shardsLabel != null) shardsLabel.text = gm.EchoShards + " / 3";
             if (objectiveLabel != null) objectiveLabel.text = gm.Objective;
+            if (energyLabel != null && gm.Player != null)
+            {
+                var energy = gm.Player.GetComponent<Player.PlayerEnergy>();
+                if (energy != null)
+                {
+                    int pips = Mathf.RoundToInt(energy.Fraction * 8f);
+                    var esb = new StringBuilder();
+                    for (int i = 0; i < 8; i++) esb.Append(i < pips ? "\u25ac" : "\u2500");
+                    energyLabel.text = esb.ToString();
+                }
+            }
             if (abilityLabel != null && bossBar != null && bossBar.gameObject.activeSelf)
             {
                 var boss = FindFirstObjectByType<Bosses.BossBase>();
