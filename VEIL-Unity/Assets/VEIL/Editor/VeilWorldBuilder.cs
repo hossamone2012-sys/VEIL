@@ -251,26 +251,41 @@ namespace VEIL.EditorTools
 
         private static void BuildParallax(RegionSpec spec)
         {
-            string[] layers = { "sky", "far", "mid", "near" };
-            float[] z = { 30f, 24f, 19f, 15f };
-            float[] factors = { 0.02f, 0.12f, 0.3f, 0.55f };
+            string[] layers = { "ultra", "sky", "far", "mid", "near" };
+            float[] z = { 34f, 30f, 24f, 19f, 15f };
+            float[] factors = { 0.008f, 0.02f, 0.12f, 0.3f, 0.55f };
             Color[] tints =
             {
-                new Color(0.9f, 0.9f, 1f), Color.white, new Color(0.92f, 0.92f, 1f), new Color(0.85f, 0.85f, 0.95f)
+                new Color(0.75f, 0.78f, 0.95f), new Color(0.9f, 0.9f, 1f), Color.white,
+                new Color(0.92f, 0.92f, 1f), new Color(0.85f, 0.85f, 0.95f)
             };
             for (int i = 0; i < layers.Length; i++)
             {
                 var go = new GameObject($"Parallax_{layers[i]}", typeof(SpriteRenderer), typeof(World.ParallaxLayer));
                 var renderer = go.GetComponent<SpriteRenderer>();
                 renderer.sprite = VeilAssetPipeline.LoadSprite($"{ArtEnv}/bg_{spec.key}_{layers[i]}.png");
-                renderer.sortingOrder = -10 + i;
+                renderer.sortingOrder = -12 + i;
                 renderer.color = tints[i];
                 go.transform.position = new Vector3(0f, 3f, z[i]);
                 var layer = go.GetComponent<World.ParallaxLayer>();
                 layer.parallaxFactor = factors[i];
                 layer.verticalFactor = factors[i] * 0.4f;
-                go.transform.localScale = Vector3.one * (i == 0 ? 2.2f : 1.6f);
+                go.transform.localScale = Vector3.one * (i <= 1 ? 2.4f : 1.6f);
             }
+
+            // Foreground silhouette band drifting in front of gameplay.
+            var fore = new GameObject("Parallax_fore", typeof(SpriteRenderer), typeof(World.ParallaxLayer));
+            var foreRenderer = fore.GetComponent<SpriteRenderer>();
+            foreRenderer.sprite = VeilAssetPipeline.LoadSprite($"{ArtEnv}/bg_{spec.key}_fore.png");
+            foreRenderer.sortingOrder = 10;
+            var foreColor = Color.Lerp(spec.tint, Color.black, 0.72f);
+            foreColor.a = 0.82f;
+            foreRenderer.color = foreColor;
+            fore.transform.position = new Vector3(0f, 1.5f, -2f);
+            var foreLayer = fore.GetComponent<World.ParallaxLayer>();
+            foreLayer.parallaxFactor = 0.85f;
+            foreLayer.verticalFactor = 0.1f;
+            fore.transform.localScale = Vector3.one * 2.2f;
         }
 
         private static void BuildFog(RegionSpec spec)
@@ -388,6 +403,29 @@ namespace VEIL.EditorTools
                 for (int i = 0; i < 3; i++)
                     CreateWater(spec, new Vector3(20f + i * (spec.length - 30f) / 3f, -1.4f, 0f), 12f);
             }
+
+            // Terrain decoration pass: rocks, broken arches, hanging roots, rubble.
+            var decoSheet = VeilAssetPipeline.LoadSprite($"{ArtEnv}/deco_{spec.key}.png", 0);
+            var decoArch = VeilAssetPipeline.LoadSprite($"{ArtEnv}/deco_{spec.key}.png", 1);
+            var decoRoots = VeilAssetPipeline.LoadSprite($"{ArtEnv}/deco_{spec.key}.png", 2);
+            var decoRubble = VeilAssetPipeline.LoadSprite($"{ArtEnv}/deco_{spec.key}.png", 3);
+            Sprite[] decoSet = { decoSheet, decoArch, decoRoots, decoRubble };
+            int decoCount = 8 + (int)(spec.length / 18f);
+            for (int i = 0; i < decoCount; i++)
+            {
+                var piece = new GameObject($"Deco_{i}", typeof(SpriteRenderer));
+                piece.transform.SetParent(terrain.transform);
+                float dx = 2f + i * (spec.length - 4f) / decoCount + (float)rng.NextDouble() * 2f;
+                int kind = rng.Next(decoSet.Length);
+                float dy = kind == 2 ? 3.2f + (float)rng.NextDouble() * 1.5f : -0.85f + (float)rng.NextDouble() * 0.3f;
+                piece.transform.position = new Vector3(dx, dy, 1.2f - (float)rng.NextDouble() * 0.7f);
+                var decoRenderer = piece.GetComponent<SpriteRenderer>();
+                decoRenderer.sprite = decoSet[kind];
+                decoRenderer.sortingOrder = kind == 2 ? -2 : -1;
+                decoRenderer.color = Color.Lerp(spec.tint, Color.white, 0.12f);
+                float s = kind == 1 ? 1.4f + (float)rng.NextDouble() * 0.6f : 0.9f + (float)rng.NextDouble() * 0.9f;
+                piece.transform.localScale = Vector3.one * s;
+            }
         }
 
         private static void CreateTiledBox(Transform parent, string name, Vector3 position, Vector2 size,
@@ -404,6 +442,9 @@ namespace VEIL.EditorTools
             renderer.drawMode = SpriteDrawMode.Tiled;
             renderer.size = size;
             renderer.sortingOrder = 0;
+            var obstacle = go.AddComponent<Light2D.LightObstacleSprite>();
+            obstacle.GameSpriteRenderer = renderer;
+            obstacle.Color = new Color(1f, 1f, 1f, 0.95f);
         }
 
         private static Material LoadOrCreateMaterial(string materialName, string shaderName,
@@ -453,6 +494,28 @@ namespace VEIL.EditorTools
                 frames.GetArrayElementAtIndex(i).objectReferenceValue =
                     VeilAssetPipeline.LoadSprite($"{ArtEnv}/water_{spec.key}_{i}.png");
             so.ApplyModifiedPropertiesWithoutUndo();
+
+            // Animated shoreline foam where a foam sheet exists (flooded regions).
+            var foamSprite = VeilAssetPipeline.LoadSprite($"{ArtEnv}/foam_{spec.key}_0.png");
+            if (foamSprite != null)
+            {
+                var foam = new GameObject("Foam", typeof(SpriteRenderer), typeof(World.WaterStrip));
+                foam.transform.SetParent(go.transform);
+                foam.transform.localPosition = new Vector3(0f, 0.45f, 0f);
+                var foamRenderer = foam.GetComponent<SpriteRenderer>();
+                foamRenderer.drawMode = SpriteDrawMode.Tiled;
+                foamRenderer.size = new Vector2(width, 0.25f);
+                foamRenderer.sortingOrder = 5;
+                foamRenderer.color = Color.Lerp(spec.lightColor, Color.white, 0.4f);
+                var foamStrip = foam.GetComponent<World.WaterStrip>();
+                var foamSo = new SerializedObject(foamStrip);
+                var foamFrames = foamSo.FindProperty("frames");
+                foamFrames.arraySize = 4;
+                for (int i = 0; i < 4; i++)
+                    foamFrames.GetArrayElementAtIndex(i).objectReferenceValue =
+                        VeilAssetPipeline.LoadSprite($"{ArtEnv}/foam_{spec.key}_{i}.png");
+                foamSo.ApplyModifiedPropertiesWithoutUndo();
+            }
         }
 
         private static void BuildAudio(RegionSpec spec)
@@ -484,6 +547,17 @@ namespace VEIL.EditorTools
             so.ApplyModifiedPropertiesWithoutUndo();
 
             var rng = new System.Random(spec.sceneName.GetHashCode() + 7);
+
+            // GPU dynamic lighting (Light2D package, MIT): colored transmission,
+            // ambient bounce and sprite-driven occlusion layered over URP 2D lights.
+            var systemGo = new GameObject("LightingSystem", typeof(Light2D.LightingSystem));
+            var system = systemGo.GetComponent<Light2D.LightingSystem>();
+            system.LightPixelSize = 0.06f;
+            system.EnableAmbientLight = true;
+            system.AmbientColoredBounce = 0.35f;
+            system.LightBrightness = 1.6f;
+            system.MaxLightTexturePixels = 8L * 1024L * 1024L;
+
             for (int i = 0; i < 5; i++)
             {
                 var pointGo = new GameObject($"PointLight_{i}");
@@ -497,6 +571,17 @@ namespace VEIL.EditorTools
                 var range = pso.FindProperty("m_ShapeLightParamRadius");
                 if (range != null) range.floatValue = 5f + (float)rng.NextDouble() * 3f;
                 pso.ApplyModifiedPropertiesWithoutUndo();
+
+                // Matching dynamic light: colored glow with soft shadow casting.
+                var glowGo = new GameObject($"DynamicGlow_{i}");
+                glowGo.transform.position = pointGo.transform.position;
+                var glow = glowGo.AddComponent<Light2D.LightSprite>();
+                glow.Type = Light2D.LightSprite.LightType.Point;
+                glow.Radius = 6f + (float)rng.NextDouble() * 2.5f;
+                glow.Intensity = 1.15f;
+                glow.Falloff = 0.55f;
+                glow.Color = Color.Lerp(spec.lightColor, new Color(1f, 0.72f, 0.35f), 0.35f);
+                glow.Shadows = Light2D.LightSprite.ShadowQuality.Balanced;
 
                 var shaftGo = new GameObject($"LightShaft_{i}", typeof(SpriteRenderer));
                 shaftGo.transform.position = new Vector3(pointGo.transform.position.x,

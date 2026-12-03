@@ -77,3 +77,21 @@ by EditMode tests).
 
 - `project/` (repo root) — the original user-supplied VEIL Godot project, preserved
   unmodified as required.
+
+## Visual expansion scan (Phase 1 — December 2026)
+
+Seven candidate graphics/environment repositories were cloned and inspected at source level
+(license file, package.json, commit dates, code paths, 2D-renderer compatibility):
+
+| Repository | License (verified) | Latest activity | Unity 6 / URP 17 / 2D Renderer | Decision |
+|---|---|---|---|---|
+| [SSS135/Light2D](https://github.com/SSS135/Light2D) | MIT (LICENSE.md) | active (2026-08) | Targets 6000.3+, URP 17.3+; renderer feature explicitly supports **2D Renderer Data** | **APPROVED** — integrated as local UPM package `com.sss13594.light2d` 2.0.0 (commit `3911db0`), feature installed onto `VEIL_Renderer2D`, per-scene `LightingSystem` + `LightSprite` glows + `LightObstacleSprite` occluders |
+| [CristianQiu/Unity-URP-Volumetric-Light](https://github.com/CristianQiu/Unity-URP-Volumetric-Light) | MIT | active (2026-09), v0.5.91 | Unity 6 render-graph OK, but built around **3D** lights (spot/point 3D, APV) — not usable under the 2D Renderer | **REFERENCE ONLY** — fog techniques noted; VEIL keeps its own `VEIL/FogDrift` shader |
+| [BaronCyrus/PixelEffects](https://github.com/BaronCyrus/PixelEffects) | MIT + NOTICE (port of pixelfx by Patch) | very active (2026-11) | 244 baked pixel VFX sheets; compatible import-wise | **ADAPT (deferred)** — effect *sprites* could enrich VEIL VFX later; this phase shipped original VEIL VFX sheets instead (single visual identity, zero attribution overhead). Revisit before Chapter polish. |
+| [1nteractme/Parallax-Unity-Plugin](https://github.com/1nteractme/Parallax-Unity-Plugin) | **none found** (repo + GitHub API return no license) | 2026-04 | n/a | **REJECTED** — no license = all rights reserved by default; VEIL already owns `ParallaxLayer` and it was extended (ultra + foreground layers) instead |
+| [dfaruqi/WaveFunctionCollapse](https://github.com/dfaruqi/WaveFunctionCollapse) | **none found** (no LICENSE in repo or API) | active (2026-06) | Unity 6000.0+ target | **REJECTED** as dependency (no license); **REFERENCE ONLY** for its layered block evaluation idea if procedural chunks are ever needed |
+| [Camiloasc1/UnityProcedural2DTileWorld](https://github.com/Camiloasc1/UnityProcedural2DTileWorld) | MIT | last commit 2016 | pre-URP era, 3D quads/sprites | **REJECTED** — unmaintained 2016 code, redundant with the deterministic `VeilWorldBuilder` |
+| [MatrixRex/Uber-Stylized-Water](https://github.com/MatrixRex/Uber-Stylized-Water) | MIT | active (2026-10) | URP 17, but 96 shader-graph assets built for **3D** water meshes + external RexTools dependency | **REJECTED** — 3D ocean architecture does not fit the 2D scene graph; VEIL keeps its `VEIL/WaterSurface` shader, now extended with animated shoreline foam |
+
+**Decision: one new dependency (`com.sss13594.light2d`, MIT).** Everything else was either
+already implemented better in VEIL, 3D-only, unlicensed, or redundant.

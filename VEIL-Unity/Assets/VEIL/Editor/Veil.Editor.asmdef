@@ -3,6 +3,7 @@
     "rootNamespace": "VEIL.EditorTools",
     "references": [
         "Veil.Runtime",
+        "Light2D.Runtime",
         "Unity.RenderPipelines.Universal.Runtime",
         "Unity.RenderPipelines.Core.Runtime",
         "Unity.RenderPipelines.Universal.2D.Runtime",

@@ -116,7 +116,7 @@ TextureImporter:
         x: 0
         y: 0
         width: 64
-        height: 64
+        height: 72
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -138,7 +138,7 @@ TextureImporter:
         x: 64
         y: 0
         width: 64
-        height: 64
+        height: 72
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -160,7 +160,7 @@ TextureImporter:
         x: 128
         y: 0
         width: 64
-        height: 64
+        height: 72
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -182,7 +182,7 @@ TextureImporter:
         x: 192
         y: 0
         width: 64
-        height: 64
+        height: 72
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -193,6 +193,28 @@ TextureImporter:
       bones: []
       spriteID: 71fd75d94e6aebddf8a1555e85251d80
       internalID: -1739640636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: abdo_attack_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 530102b1448e4c03890ccc8b3895f8b6
+      internalID: -660931325
       vertices: []
       indices: 
       edges: []
@@ -215,6 +237,7 @@ TextureImporter:
       abdo_attack_1: 1396009184
       abdo_attack_2: 1108698619
       abdo_attack_3: -1646643684
+      abdo_attack_4: -660931325
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

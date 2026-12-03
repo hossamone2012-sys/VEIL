@@ -1,5 +1,15 @@
 {
   "dependencies": {
+    "com.sss13594.light2d": {
+      "version": "file:com.sss13594.light2d",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.inputsystem": "1.19.0",
+        "com.unity.render-pipelines.universal": "17.3.0",
+        "com.unity.ugui": "2.0.0"
+      }
+    },
     "com.unity.2d.animation": {
       "version": "13.0.6",
       "depth": 0,

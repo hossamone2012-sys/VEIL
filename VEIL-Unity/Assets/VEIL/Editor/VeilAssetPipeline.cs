@@ -17,6 +17,7 @@ namespace VEIL.EditorTools
     public static class VeilAssetPipeline
     {
         private const string ArtRoot = "Assets/VEIL/Art";
+        private const string VfxRoot = "Assets/VEIL/Resources/VFX";
         private const string AnimRoot = "Assets/VEIL/Animations";
         private const string DataRoot = "Assets/VEIL/Data";
 
@@ -101,6 +102,35 @@ namespace VEIL.EditorTools
             foreach (var path in Directory.GetFiles($"{ArtRoot}/UI", "*.png"))
                 ConfigureSingle(path, Path.GetFileName(path) == "title_keyart.png" ? 32 : 100);
 
+            var vfxCells = new Dictionary<string, (int, int)>
+            {
+                { "vfx_hit", (48, 48) }, { "vfx_dust", (32, 32) }, { "vfx_checkpoint", (48, 48) },
+                { "vfx_shard", (32, 32) }, { "vfx_gate", (48, 48) }, { "vfx_dash", (48, 48) },
+                { "vfx_echo", (48, 48) },
+            };
+            foreach (var kv in vfxCells)
+            {
+                string path = $"{VfxRoot}/{kv.Key}.png";
+                if (!File.Exists(path)) continue;
+                SliceGrid(path, kv.Value.Item1, kv.Value.Item2, 50);
+                count++;
+            }
+
+            foreach (var path in Directory.GetFiles($"{ArtRoot}/Environments", "deco_*.png"))
+            {
+                SliceGrid(path, 96, 96, 50);
+                count++;
+            }
+
+            foreach (var path in Directory.GetFiles($"{ArtRoot}/Environments", "foam_*.png"))
+            {
+                SliceGrid(path, 64, 16, 32);
+                count++;
+            }
+
+            foreach (var path in Directory.GetFiles($"{ArtRoot}/Environments", "particle_*.png"))
+                ConfigureSingle(path, 100);
+
             AssetDatabase.Refresh();
             Debug.Log($"VEIL: imported and sliced {count} sprite sheets.");
         }
@@ -124,11 +154,12 @@ namespace VEIL.EditorTools
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             if (importer == null) return;
+            importer.GetSourceTextureWidthAndHeight(out int srcW, out int srcH);
+            int cols = Mathf.Max(1, Mathf.RoundToInt((float)srcW / cellW));
+            int rows = Mathf.Max(1, Mathf.RoundToInt((float)srcH / cellH));
+            cellW = Mathf.Max(1, srcW / cols);
+            cellH = Mathf.Max(1, srcH / rows);
             var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-            int cols = tex != null ? Mathf.Max(1, Mathf.RoundToInt((float)tex.width / cellW)) : 1;
-            int rows = tex != null ? Mathf.Max(1, Mathf.RoundToInt((float)tex.height / cellH)) : 1;
-            cellW = tex != null ? Mathf.Max(1, tex.width / cols) : cellW;
-            cellH = tex != null ? Mathf.Max(1, tex.height / rows) : cellH;
 
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);

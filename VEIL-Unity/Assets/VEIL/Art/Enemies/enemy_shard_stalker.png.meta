@@ -115,8 +115,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 51
-        height: 32
+        width: 52
+        height: 40
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -135,10 +135,10 @@ TextureImporter:
       name: enemy_shard_stalker_1
       rect:
         serializedVersion: 2
-        x: 51
+        x: 52
         y: 0
-        width: 51
-        height: 32
+        width: 52
+        height: 40
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -157,10 +157,10 @@ TextureImporter:
       name: enemy_shard_stalker_2
       rect:
         serializedVersion: 2
-        x: 102
+        x: 104
         y: 0
-        width: 51
-        height: 32
+        width: 52
+        height: 40
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -179,10 +179,10 @@ TextureImporter:
       name: enemy_shard_stalker_3
       rect:
         serializedVersion: 2
-        x: 153
+        x: 156
         y: 0
-        width: 51
-        height: 32
+        width: 52
+        height: 40
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -201,10 +201,10 @@ TextureImporter:
       name: enemy_shard_stalker_4
       rect:
         serializedVersion: 2
-        x: 204
+        x: 208
         y: 0
-        width: 51
-        height: 32
+        width: 52
+        height: 40
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -215,6 +215,28 @@ TextureImporter:
       bones: []
       spriteID: 7394a5ca6adb4a91b154a8b949561a28
       internalID: -1351659783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_shard_stalker_5
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 0
+        width: 52
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e00428daa34746d4b56e1745408c8d6b
+      internalID: 756129753
       vertices: []
       indices: 
       edges: []
@@ -238,6 +260,7 @@ TextureImporter:
       enemy_shard_stalker_2: -613925767
       enemy_shard_stalker_3: 1956006798
       enemy_shard_stalker_4: -549032530
+      enemy_shard_stalker_5: 756129753
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

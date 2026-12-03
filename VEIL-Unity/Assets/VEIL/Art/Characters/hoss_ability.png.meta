@@ -116,7 +116,7 @@ TextureImporter:
         x: 0
         y: 0
         width: 64
-        height: 64
+        height: 72
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -138,7 +138,7 @@ TextureImporter:
         x: 64
         y: 0
         width: 64
-        height: 64
+        height: 72
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -160,7 +160,7 @@ TextureImporter:
         x: 128
         y: 0
         width: 64
-        height: 64
+        height: 72
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -182,7 +182,7 @@ TextureImporter:
         x: 192
         y: 0
         width: 64
-        height: 64
+        height: 72
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -193,6 +193,28 @@ TextureImporter:
       bones: []
       spriteID: 0acdf87c09de7b62b86490f28394e903
       internalID: -1086804857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hoss_ability_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d0cd3c389f4b35a5e88885fd71b6b6
+      internalID: -852175815
       vertices: []
       indices: 
       edges: []
@@ -215,6 +237,7 @@ TextureImporter:
       hoss_ability_1: 793474411
       hoss_ability_2: -20480360
       hoss_ability_3: 1627038054
+      hoss_ability_4: -852175815
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

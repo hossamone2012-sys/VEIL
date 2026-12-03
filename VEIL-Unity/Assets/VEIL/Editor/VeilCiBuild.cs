@@ -38,6 +38,7 @@ namespace VEIL.EditorTools
             QualitySettings.shadowDistance = 60f;
             VeilProjectSetup.ConfigurePhysicsLayers();
             VeilProjectSetup.CreateUrP2DPipeline();
+            VeilVisualExpansion.EnsureLight2DFeature();
             Debug.Log("VEIL CI: importing and slicing sprites...");
             VeilAssetPipeline.ImportSprites();
             Debug.Log("VEIL CI: building animation clips and controllers...");

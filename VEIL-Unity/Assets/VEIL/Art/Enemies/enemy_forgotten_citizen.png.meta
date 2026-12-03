@@ -115,8 +115,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 42
-        height: 64
+        width: 40
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -135,10 +135,10 @@ TextureImporter:
       name: enemy_forgotten_citizen_1
       rect:
         serializedVersion: 2
-        x: 42
+        x: 40
         y: 0
-        width: 42
-        height: 64
+        width: 40
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -157,10 +157,10 @@ TextureImporter:
       name: enemy_forgotten_citizen_2
       rect:
         serializedVersion: 2
-        x: 84
+        x: 80
         y: 0
-        width: 42
-        height: 64
+        width: 40
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,6 +171,28 @@ TextureImporter:
       bones: []
       spriteID: c5aefea8d430b1437bc9e244017a206a
       internalID: -240531070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy_forgotten_citizen_3
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c50a99c70435409ba4575c27c0f8fb0c
+      internalID: 1304108892
       vertices: []
       indices: 
       edges: []
@@ -192,6 +214,7 @@ TextureImporter:
       enemy_forgotten_citizen_0: 1260646088
       enemy_forgotten_citizen_1: 1590211982
       enemy_forgotten_citizen_2: 750099049
+      enemy_forgotten_citizen_3: 1304108892
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

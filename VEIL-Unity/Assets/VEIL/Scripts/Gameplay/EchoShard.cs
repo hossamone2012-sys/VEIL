@@ -24,6 +24,7 @@ namespace VEIL.Gameplay
             if (player == null) return;
             _collected = true;
             Core.GameManager.Instance?.CollectEchoShard();
+            VfxPool.Play("vfx_shard", transform.position, new Color(0.5f, 0.95f, 1f), 1f, 6, 14f);
             GetComponent<Collider2D>().enabled = false;
             Core.VeilTweens.ScaleIn(this, 0.35f, 1.6f);
             Core.VeilTweens.Fade(GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>(), 0f, 0.35f, () =>

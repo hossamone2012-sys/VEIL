@@ -179,6 +179,7 @@ namespace VEIL.Enemies
 
         protected virtual void OnHurt(DamageInfo info, int remaining)
         {
+            Gameplay.VfxPool.Play("vfx_hit", info.SourcePosition, new Color(1f, 0.7f, 0.3f), 0.9f, 8, 18f);
             Body.linearVelocity = new Vector2(Mathf.Sign(transform.position.x - info.SourcePosition.x) * 3f, 2f);
             StartCoroutine(Stagger());
         }

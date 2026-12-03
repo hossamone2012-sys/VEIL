@@ -17,6 +17,8 @@ namespace VEIL.Gameplay
             if (player == null) return;
             _triggered = true;
             Core.VeilTweens.PunchScale(this, 0.35f, 0.6f);
+            Gameplay.VfxPool.Play("vfx_checkpoint", transform.position + Vector3.up * 0.4f,
+                new Color(1f, 0.8f, 0.45f), 1.1f, 6, 12f);
             var gm = Core.GameManager.Instance;
             if (gm != null)
             {

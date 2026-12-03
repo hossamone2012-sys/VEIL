@@ -39,6 +39,7 @@ namespace VEIL.Gameplay
             if (gm != null && gm.EchoShards >= shardsRequired)
             {
                 _opening = true;
+                VfxPool.Play("vfx_gate", transform.position, new Color(0.8f, 0.62f, 1f), 1.2f, 6, 10f);
                 if (blocker != null) blocker.enabled = false;
                 Core.VeilTweens.PunchPositionX(this, 0.18f, 0.7f);
                 Core.VeilTweens.MoveY(this, 0.6f, 0.45f, Core.VeilTweens.Ease.OutBack, () =>

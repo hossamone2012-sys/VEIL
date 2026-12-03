@@ -67,6 +67,8 @@ namespace VEIL.Player
                 _health.Died += OnDied;
             }
             if (profile == null) profile = CharacterProfile.Default(CharacterKind.HOSS);
+            Landed += OnLandedVfx;
+            Dashed += OnDashedVfx;
             EnsureProbes();
         }
 
@@ -173,6 +175,18 @@ namespace VEIL.Player
             var v = _body.linearVelocity;
             if (v.y < -config.maxFallSpeed) v.y = -config.maxFallSpeed;
             _body.linearVelocity = v;
+        }
+
+        private void OnLandedVfx()
+        {
+            Gameplay.VfxPool.Play("vfx_dust", transform.position + Vector3.down * 0.45f,
+                new Color(0.85f, 0.88f, 0.95f, 0.9f), 0.8f, 5, 12f);
+        }
+
+        private void OnDashedVfx()
+        {
+            Gameplay.VfxPool.Play("vfx_dash", transform.position,
+                new Color(0.5f, 0.9f, 1f, 0.8f), 1f, 5, 14f);
         }
 
         private void UpdateGrounded()

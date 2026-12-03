@@ -43,6 +43,7 @@ Shader "VEIL/WaterSurface"
             #pragma fragment WaterFragment
 
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShapeLightShared.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/CombinedShapeLightShared.hlsl"
 
             #pragma multi_compile_instancing
             #pragma multi_compile _ DEBUG_DISPLAY
