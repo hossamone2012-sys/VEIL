@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
+using VEIL.World;
 
 namespace VEIL.EditorTools
 {
@@ -428,6 +429,7 @@ namespace VEIL.EditorTools
                 decoRenderer.color = Color.Lerp(spec.tint, Color.white, 0.12f);
                 float s = kind == 1 ? 1.4f + (float)rng.NextDouble() * 0.6f : 0.9f + (float)rng.NextDouble() * 0.9f;
                 piece.transform.localScale = Vector3.one * s;
+                if (kind == 2) piece.AddComponent<WindSway>();
             }
         }
 
