@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using UnityEngine;
 using VEIL.Core;
 
 namespace VEIL.Tests
@@ -37,7 +38,7 @@ namespace VEIL.Tests
             VeilSettings.SetSfxVolume(0.4f);
             VeilSettings.SetQuality(VeilQualityPreset.Low);
             VeilSettings.SetCameraShakeEnabled(false);
-            VeilSettings.ResetForTests();
+            VeilSettings.ForgetLoadedStateForTests();
             VeilSettings.EnsureLoaded();
             Assert.That(VeilSettings.SfxVolume, Is.EqualTo(0.4f).Within(0.001f));
             Assert.That(VeilSettings.Quality, Is.EqualTo(VeilQualityPreset.Low));
@@ -60,8 +61,16 @@ namespace VEIL.Tests
         [Test]
         public void Apply_DoesNotThrow_AndReachesAudioListener()
         {
-            VeilSettings.SetMasterVolume(0.6f);
-            Assert.That(AudioListener.volume, Is.EqualTo(0.6f).Within(0.001f));
+            var go = new GameObject("TestListener", typeof(AudioListener));
+            try
+            {
+                VeilSettings.SetMasterVolume(0.6f);
+                Assert.That(AudioListener.volume, Is.EqualTo(0.6f).Within(0.001f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
         }
     }
 }

@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Animations;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 
 namespace VEIL.EditorTools
@@ -123,11 +125,14 @@ namespace VEIL.EditorTools
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             if (importer == null) return;
             var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-            int cols = tex != null ? Mathf.Max(1, tex.width / cellW) : 1;
-            int rows = tex != null ? Mathf.Max(1, tex.height / cellH) : 1;
+            int cols = tex != null ? Mathf.Max(1, Mathf.RoundToInt((float)tex.width / cellW)) : 1;
+            int rows = tex != null ? Mathf.Max(1, Mathf.RoundToInt((float)tex.height / cellH)) : 1;
+            cellW = tex != null ? Mathf.Max(1, tex.width / cols) : cellW;
+            cellH = tex != null ? Mathf.Max(1, tex.height / rows) : cellH;
 
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
+            settings.textureType = TextureImporterType.Sprite;
             settings.spriteMode = (int)SpriteImportMode.Multiple;
             settings.spriteMeshType = SpriteMeshType.FullRect;
             settings.spritePixelsPerUnit = ppu;
@@ -158,8 +163,69 @@ namespace VEIL.EditorTools
                     });
                 }
             }
-            importer.spritesheet = metas.ToArray();
             importer.SaveAndReimport();
+            WriteMetaSlices(path, metas);
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+
+            var verify = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().Count();
+            Debug.Log($"VEIL slice {Path.GetFileName(path)}: cols={cols} rows={rows} cell={cellW}x{cellH} rects={metas.Count} spritesAfterImport={verify}");
+        }
+
+        private static void WriteMetaSlices(string path, List<SpriteMetaData> metas)
+        {
+            string metaPath = path + ".meta";
+            if (!File.Exists(metaPath)) return;
+            string text = File.ReadAllText(metaPath);
+
+            var existing = new Dictionary<string, string[]>();
+            var entryRegex = new System.Text.RegularExpressions.Regex(
+                @"- serializedVersion: 2\n      name: (\S+)\n(?:.*?\n)*?      weights: \[");
+            foreach (System.Text.RegularExpressions.Match m in entryRegex.Matches(text))
+                existing[m.Groups[1].Value] = m.Value.Split('\n');
+
+            var sb = new System.Text.StringBuilder();
+            sb.Append("    sprites:\n");
+            foreach (var meta in metas)
+            {
+                string id = "";
+                string iid = "0";
+                if (existing.TryGetValue(meta.name, out var lines))
+                {
+                    foreach (var line in lines)
+                    {
+                        var t = line.Trim();
+                        if (t.StartsWith("spriteID:")) id = t.Substring(9).Trim();
+                        else if (t.StartsWith("internalID:")) iid = t.Substring(11).Trim();
+                    }
+                }
+                if (string.IsNullOrEmpty(id))
+                    id = Guid.NewGuid().ToString("N");
+                if (iid == "0")
+                    iid = UnityEngine.Random.Range(int.MinValue, int.MaxValue).ToString();
+
+                sb.Append("    - serializedVersion: 2\n");
+                sb.Append($"      name: {meta.name}\n");
+                sb.Append("      rect:\n        serializedVersion: 2\n");
+                sb.Append($"        x: {Mathf.RoundToInt(meta.rect.x)}\n");
+                sb.Append($"        y: {Mathf.RoundToInt(meta.rect.y)}\n");
+                sb.Append($"        width: {Mathf.RoundToInt(meta.rect.width)}\n");
+                sb.Append($"        height: {Mathf.RoundToInt(meta.rect.height)}\n");
+                sb.Append("      alignment: 0\n");
+                sb.Append("      pivot: {x: 0.5, y: 0.5}\n");
+                sb.Append("      border: {x: 0, y: 0, z: 0, w: 0}\n");
+                sb.Append("      customData: \n      outline: []\n      physicsShape: []\n");
+                sb.Append("      tessellationDetail: -1\n      bones: []\n");
+                sb.Append($"      spriteID: {id}\n");
+                sb.Append($"      internalID: {iid}\n");
+                sb.Append("      vertices: []\n      indices: \n      edges: []\n      weights: []\n");
+            }
+
+            int start = text.IndexOf("    sprites:");
+            if (start < 0) return;
+            int end = text.IndexOf("\n    outline: []", start);
+            if (end < 0) return;
+            text = text.Substring(0, start) + sb.ToString().TrimEnd('\n') + text.Substring(end);
+            File.WriteAllText(metaPath, text);
         }
 
         private static void ConfigureSingle(string path, int ppu)
@@ -168,6 +234,7 @@ namespace VEIL.EditorTools
             if (importer == null) return;
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
+            settings.textureType = TextureImporterType.Sprite;
             settings.spriteMode = (int)SpriteImportMode.Single;
             settings.spriteMeshType = SpriteMeshType.FullRect;
             settings.spritePixelsPerUnit = ppu;

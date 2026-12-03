@@ -62,6 +62,11 @@ namespace VEIL.EditorTools
             BuildPlayer(BuildTarget.Android, "Android", "VEIL.apk");
         }
 
+        public static void BuildStandaloneLinux64()
+        {
+            BuildPlayer(BuildTarget.StandaloneLinux64, "StandaloneLinux64", "VEIL.x86_64");
+        }
+
         private static void BuildPlayer(BuildTarget target, string folder, string fileName)
         {
             RequireUrpDefine(NamedBuildTarget.Standalone);

@@ -105,7 +105,6 @@ namespace VEIL.Core
 
         private static void SaveAndApply()
         {
-            EnsureLoaded();
             PlayerPrefs.SetInt(Prefix + "quality", (int)Quality);
             PlayerPrefs.SetFloat(Prefix + "master", MasterVolume);
             PlayerPrefs.SetFloat(Prefix + "music", MusicVolume);
@@ -135,6 +134,18 @@ namespace VEIL.Core
             PlayerPrefs.DeleteKey(Prefix + "sfx");
             PlayerPrefs.DeleteKey(Prefix + "fullscreen");
             PlayerPrefs.DeleteKey(Prefix + "shake");
+            Quality = DefaultQuality;
+            MasterVolume = 1f;
+            MusicVolume = 1f;
+            SfxVolume = 1f;
+            Fullscreen = true;
+            CameraShakeEnabled = true;
+            _loaded = false;
+        }
+
+        /// <summary>Test hook: simulate process restart (drops static cache, keeps PlayerPrefs).</summary>
+        public static void ForgetLoadedStateForTests()
+        {
             _loaded = false;
         }
 #endif

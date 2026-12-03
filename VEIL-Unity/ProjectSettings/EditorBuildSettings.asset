@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/VEIL/Scenes/Bootstrap.unity
+    guid: 6797274866a5bd15c8cc2ad33e011f92
+  - enabled: 1
+    path: Assets/VEIL/Scenes/Prologue_LastLight.unity
+    guid: 118e9bd95d9af224abc45e20e9304ef9
+  - enabled: 1
+    path: Assets/VEIL/Scenes/Ch1_DrownedNave.unity
+    guid: 3639ef96547b286fdabb2866cd4aad1d
+  - enabled: 1
+    path: Assets/VEIL/Scenes/Ch2_CityThatForgot.unity
+    guid: 95e73da6b36694c688434923412b82fa
+  - enabled: 1
+    path: Assets/VEIL/Scenes/Ch3_HollowObservatory.unity
+    guid: 160787701db2b289ab304cca296206f6
+  - enabled: 1
+    path: Assets/VEIL/Scenes/Ch4_MemorySea.unity
+    guid: 2bb2fb87d6522bf2b9f3c56b5cf6dc79
+  - enabled: 1
+    path: Assets/VEIL/Scenes/Ch5_ShatteredKingdom.unity
+    guid: 2933ae10abcb1f89eb7547f742b3c15b
+  - enabled: 1
+    path: Assets/VEIL/Scenes/Ch6_HeartOfVeil.unity
+    guid: d1e740f98c6a0e83e852348c7c32d124
+  - enabled: 1
+    path: Assets/VEIL/Scenes/Epilogue_WhatRemains.unity
+    guid: 2ff59321b92d5780d9e96b2793d80d52
+  m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0
