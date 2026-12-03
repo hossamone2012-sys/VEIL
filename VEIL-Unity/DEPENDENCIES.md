@@ -51,6 +51,28 @@ Notes:
 - `Assets/VEIL/Data/Resources/dialogue.json` — original bilingual (EN/AR) story dialogue.
 - All C# source in `Assets/VEIL/Scripts/` and `Assets/VEIL/Editor/`.
 
+## Open-source ecosystem scan (December 2026)
+
+Evaluated against Unity 6000.3.29f1 / URP 2D / Android. Classification per the
+APPROVED / ADAPT / REFERENCE ONLY / REJECTED protocol.
+
+| Candidate | License | Status | Verdict | Reason |
+|---|---|---|---|---|
+| KirillKuzyk/PrimeTween | custom free license (source redistribution restricted) | active | REJECTED | License forbids shipping source inside derivative projects; VEIL only needs ~200 lines of tween code, now original in `VeilTweens.cs` |
+| TinyPlay/URPShadersCollection | MIT | unmaintained (5 commits, last real change Jan 2022) | REJECTED | Targets pre-Unity-6 URP; several shaders require camera depth texture (mobile GPU cost); VEIL already ships 4 original URP 2D shaders |
+| Ibralogue/Ibralogue | MIT | active (v1.4.0) | REJECTED | Duplicate: VEIL has its own bilingual (EN/AR, RTL) dialogue system driven by `dialogue.json` + `DialogueTrigger`; two dialogue stacks would conflict |
+| Brackeys/2D-Character-Controller | MIT | archived-ish | REFERENCE ONLY | VEIL movement (coyote, jump buffer, variable height, dash) already implemented in `VeilPlayer` |
+| Unity-Technologies/com.unity.multiplayer.samples.coop (Boss Room) | Unity Companion License | active | REFERENCE ONLY | Architecture study only; VEIL co-op uses NGO directly via `NetPortal`, no relay services wanted |
+| UnityTechnologies/GalacticKittens | Unity Companion License | active | REFERENCE ONLY | Same as Boss Room |
+| Unity-Technologies/2d-animation-samples | Unity Companion License | active | REFERENCE ONLY | VEIL uses frame-based sprite animation (`PlayerAnimatorLink` CrossFade FSM), not skeletal rigs |
+| Camiloasc1/UnityProcedural2DTileWorld, Gugorrex/Unity-2D-WorldGen, W1ll-Gale/DynamicDungeon, RobProductions/VisualTerrain | various | varied | REJECTED | VEIL world generation is deterministic in `VeilWorldBuilder` tied to the campaign; external generators target different structures (3D terrain / unrelated room formats) |
+| universityofgames/2d-platformer-toolkit | various | active | REJECTED | Would replace rather than extend VEIL's existing movement; risk > benefit |
+
+**Decision: zero new third-party dependencies.** Every evaluated domain is covered
+by original VEIL systems; the scan's real value was confirming the in-house
+architecture and motivating the original `VeilTweens` utility (easing core covered
+by EditMode tests).
+
 ## Historical content
 
 - `project/` (repo root) — the original user-supplied VEIL Godot project, preserved

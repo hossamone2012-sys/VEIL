@@ -16,6 +16,7 @@ namespace VEIL.Gameplay
             var player = other.GetComponentInParent<Player.VeilPlayer>();
             if (player == null) return;
             _triggered = true;
+            Core.VeilTweens.PunchScale(this, 0.35f, 0.6f);
             var gm = Core.GameManager.Instance;
             if (gm != null)
             {

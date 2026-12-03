@@ -44,6 +44,13 @@ namespace VEIL.Player
         {
             _lockTimer = seconds;
             CrossFadeTo(state);
+            if (state == "hurt") FlashHurt();
+        }
+
+        private void FlashHurt()
+        {
+            var sprite = GetComponentInChildren<SpriteRenderer>();
+            if (sprite != null) Core.VeilTweens.Flash(sprite, new Color(1f, 0.45f, 0.4f, 1f), 0.25f);
         }
 
         private void CrossFadeTo(string state)

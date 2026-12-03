@@ -55,6 +55,7 @@ namespace VEIL.UI
         {
             gameObject.SetActive(true);
             Refresh();
+            Core.VeilTweens.ScaleIn(this, 0.22f);
         }
 
         public void Hide() => gameObject.SetActive(false);

@@ -40,6 +40,13 @@ namespace VEIL.Gameplay
             {
                 _opening = true;
                 if (blocker != null) blocker.enabled = false;
+                Core.VeilTweens.PunchPositionX(this, 0.18f, 0.7f);
+                Core.VeilTweens.MoveY(this, 0.6f, 0.45f, Core.VeilTweens.Ease.OutBack, () =>
+                {
+                    var p = transform.position;
+                    p.y = _closedY;
+                    transform.position = p;
+                });
             }
         }
     }
