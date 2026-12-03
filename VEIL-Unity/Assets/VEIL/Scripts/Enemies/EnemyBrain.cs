@@ -153,6 +153,15 @@ namespace VEIL.Enemies
         {
             SetState(EnemyState.Attack);
             Telegraphed?.Invoke();
+            ShowTelegraph();
+        }
+
+        private void ShowTelegraph()
+        {
+            var sprite = GetComponentInChildren<SpriteRenderer>();
+            if (sprite != null)
+                Core.VeilTweens.Flash(sprite, new Color(1f, 0.62f, 0.25f, 1f), attackStartup);
+            Core.VeilTweens.PunchScale(this, 0.18f, attackStartup + 0.1f);
         }
 
         protected bool GroundAhead()
