@@ -236,6 +236,7 @@ namespace VEIL.EditorTools
 
             BuildCamera(spec, player);
             BuildInteractables(spec, arenaX, rng);
+            BuildSecrets(spec, rng);
             BuildEnemies(spec, rng, arenaX);
             if (spec.boss != null) BuildBossArena(spec, arenaX);
 
@@ -615,6 +616,64 @@ namespace VEIL.EditorTools
             volumeType.GetProperty("sharedProfile")?.SetValue(volumeComponent, profile);
         }
 
+        /// <summary>
+        /// Metroidvania secret layer: a hidden sky vault (step-chain entry, shard +
+        /// lore stone) and a warded alcove behind an Echo-Shard gate, per region.
+        /// Deterministic per scene so rebuilds are stable.
+        /// </summary>
+        private static void BuildSecrets(RegionSpec spec, System.Random rng)
+        {
+            if (spec.sceneName == "Epilogue_WhatRemains") return;
+
+            var shardPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VEIL/Prefabs/EchoShard.prefab");
+            var stonePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VEIL/Prefabs/MemoryStone.prefab");
+            var gatePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VEIL/Prefabs/SealedGate.prefab");
+            var groundTile = VeilAssetPipeline.LoadSprite($"{ArtEnv}/tiles_{spec.key}.png", 0);
+            var platformTile = VeilAssetPipeline.LoadSprite($"{ArtEnv}/tiles_{spec.key}.png", 8);
+            var brickTile = VeilAssetPipeline.LoadSprite($"{ArtEnv}/tiles_{spec.key}.png", 16);
+
+            float vaultX = 14f + (float)rng.NextDouble() * (spec.length * 0.3f);
+            const float vaultY = 6.5f;
+            CreateTiledBox(null, "Secret_Vault_Floor", new Vector3(vaultX, vaultY, 0f), new Vector2(9f, 0.7f), brickTile, spec.tint);
+            CreateTiledBox(null, "Secret_Vault_Roof", new Vector3(vaultX - 2.5f, vaultY + 3.2f, 0f), new Vector2(4f, 0.7f), brickTile, spec.tint);
+            CreateTiledBox(null, "Secret_Vault_BackWall", new Vector3(vaultX - 4.5f, vaultY + 1.6f, 0f), new Vector2(0.7f, 2.5f), brickTile, spec.tint);
+            CreateTiledBox(null, "Secret_Vault_FrontWall", new Vector3(vaultX + 4.5f, vaultY + 0.65f, 0f), new Vector2(0.7f, 0.8f), brickTile, spec.tint);
+            for (int i = 0; i < 3; i++)
+                CreateTiledBox(null, $"Secret_Step_{i}", new Vector3(vaultX + 6f + i * 2f, 1.6f + i * 1.9f, 0f),
+                    new Vector2(2.2f, 0.5f), platformTile, spec.tint);
+            if (shardPrefab != null) Place(shardPrefab, new Vector3(vaultX + 0.5f, vaultY + 1.3f, 0f));
+            if (stonePrefab != null) Place(stonePrefab, new Vector3(vaultX - 2.5f, vaultY + 0.8f, 0f));
+
+            float alcoveX = spec.length * 0.8f;
+            CreateTiledBox(null, "Secret_Alcove_Floor", new Vector3(alcoveX + 3f, -2.5f, 0f), new Vector2(8f, 3f), groundTile, spec.tint);
+            CreateTiledBox(null, "Secret_Alcove_Ceiling", new Vector3(alcoveX + 3.5f, 4.6f, 0f), new Vector2(7f, 0.7f), brickTile, spec.tint);
+            CreateTiledBox(null, "Secret_Alcove_EndWall", new Vector3(alcoveX + 7f, 1.8f, 0f), new Vector2(0.7f, 5f), brickTile, spec.tint);
+            if (gatePrefab != null)
+            {
+                var gate = Place(gatePrefab, new Vector3(alcoveX, 1f, 0f));
+                var gateSo = new SerializedObject(gate.GetComponent<Gameplay.SealedGate>());
+                gateSo.FindProperty("shardsRequired").intValue = 2;
+                gateSo.ApplyModifiedPropertiesWithoutUndo();
+            }
+            if (shardPrefab != null) Place(shardPrefab, new Vector3(alcoveX + 3f, 1.4f, 0f));
+            if (stonePrefab != null) Place(stonePrefab, new Vector3(alcoveX + 5.5f, 0.4f, 0f));
+        }
+
+        private static int CountDialogueLines(string sceneName)
+        {
+            const string path = "Assets/VEIL/Data/Resources/dialogue.json";
+            if (!System.IO.File.Exists(path)) return 4;
+            var text = System.IO.File.ReadAllText(path);
+            int regionStart = text.IndexOf('"' + sceneName + '"', System.StringComparison.Ordinal);
+            if (regionStart < 0) return 4;
+            int next = text.IndexOf("\n  \"", regionStart + 1, System.StringComparison.Ordinal);
+            if (next < 0) next = text.Length;
+            var segment = text.Substring(regionStart, next - regionStart);
+            int count = 0, idx = -1;
+            while ((idx = segment.IndexOf("\"en\":", idx + 1, System.StringComparison.Ordinal)) >= 0) count++;
+            return count;
+        }
+
         private static void BuildInteractables(RegionSpec spec, float arenaX, System.Random rng)
         {
             var checkpointPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VEIL/Prefabs/Checkpoint.prefab");
@@ -758,10 +817,12 @@ namespace VEIL.EditorTools
             so.FindProperty("bodyLabel").objectReferenceValue = bodyText;
             so.ApplyModifiedPropertiesWithoutUndo();
 
-            for (int i = 0; i < 2; i++)
+            int lines = CountDialogueLines(spec.sceneName);
+            int pairs = Mathf.Max(1, lines / 2);
+            for (int i = 0; i < pairs; i++)
             {
                 var trigger = new GameObject($"Story_{i}", typeof(BoxCollider2D), typeof(Gameplay.DialogueTrigger));
-                trigger.transform.position = new Vector3(spec.length * (0.25f + i * 0.35f), 2f, 0f);
+                trigger.transform.position = new Vector3(spec.length * ((i + 1f) / (pairs + 1f)), 2f, 0f);
                 var box = trigger.GetComponent<BoxCollider2D>();
                 box.size = new Vector2(3f, 10f);
                 box.isTrigger = true;
@@ -769,7 +830,7 @@ namespace VEIL.EditorTools
                 var dtSo = new SerializedObject(dt);
                 dtSo.FindProperty("regionId").stringValue = spec.sceneName;
                 dtSo.FindProperty("firstLine").intValue = i * 2;
-                dtSo.FindProperty("lineCount").intValue = 2;
+                dtSo.FindProperty("lineCount").intValue = Mathf.Min(2, lines - i * 2);
                 dtSo.ApplyModifiedPropertiesWithoutUndo();
             }
         }

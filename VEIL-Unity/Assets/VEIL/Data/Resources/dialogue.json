@@ -1,51 +1,348 @@
 {
   "Prologue_LastLight": [
-    { "speaker": "HOSS", "en": "...cold. The ground remembers a fire that is not mine.", "ar": "...برد. الأرض تتذكر نارًا ليست ناري." },
-    { "speaker": "THE LIGHT", "en": "It answers your hand. It should not answer anyone.", "ar": "إنه يستجيب ليدك. ما كان ينبغي أن يستجيب لأحد." },
-    { "speaker": "HOSS", "en": "A stone. Carved with a name I almost recognize — mine?", "ar": "حجر. منقوش باسم أكاد أتعرف عليه — اسمي؟" },
-    { "speaker": "MEMORY STONE", "en": "'...the Veil keeps what we cannot. Do not let it keep YOU.'", "ar": "'...الحجاب يحفظ ما لا نستطيع. لا تدعه يحفظك أنت.'" }
+    {
+      "speaker": "HOSS",
+      "en": "...cold. The ground remembers a fire that is not mine.",
+      "ar": "...برد. الأرض تتذكر نارًا ليست ناري."
+    },
+    {
+      "speaker": "THE LIGHT",
+      "en": "It answers your hand. It should not answer anyone.",
+      "ar": "إنه يستجيب ليدك. ما كان ينبغي أن يستجيب لأحد."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "A stone. Carved with a name I almost recognize — mine?",
+      "ar": "حجر. منقوش باسم أكاد أتعرف عليه — اسمي؟"
+    },
+    {
+      "speaker": "MEMORY STONE",
+      "en": "'...the Veil keeps what we cannot. Do not let it keep YOU.'",
+      "ar": "'...الحجاب يحفظ ما لا نستطيع. لا تدعه يحفظك أنت.'"
+    },
+    {
+      "speaker": "HOSS",
+      "en": "If the light chose me, it chose badly. I do not know who I am either.",
+      "ar": "إن كان النور اختارني فقد اختار بشكل سيئ. أنا أيضًا لا أعرف من أنا."
+    },
+    {
+      "speaker": "THE LIGHT",
+      "en": "Then walk. Names are found on the road, not at its start.",
+      "ar": "إذن امشِ. الأسماء تُوجد في الطريق، لا عند بدايته."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "Somewhere past these ruins, something is still awake. I can feel it watching.",
+      "ar": "في مكانٍ ما خلف هذه الأطلال، شيء ما ما يزال مستيقظًا. أشعر أنه يراقب."
+    },
+    {
+      "speaker": "MEMORY STONE",
+      "en": "'Bearer: the door remembers your step. Come home before the sealing.'",
+      "ar": "'حامل النور: الباب يتذكر خطوتك. عُد إلى البيت قبل الختم.'"
+    }
   ],
   "Ch1_DrownedNave": [
-    { "speaker": "HOSS", "en": "A nave, drowned to its bells. Someone prayed the water down.", "ar": "كنيسة غرقت حتى أجراسها. لقد صلى أحدهم لنزول الماء." },
-    { "speaker": "ECHO", "en": "'Sing it back. Sing it back and we will be kept.'", "ar": "'ردّدوا الترنيمة. ردّدوها وسيُحفظنا.'" },
-    { "speaker": "HOSS", "en": "The choir is still singing. Nothing here has been allowed to stop.", "ar": "الجوقة ما زالت تغني. لم يُسمح لأي شيء هنا أن يتوقف." },
-    { "speaker": "THE LIGHT", "en": "Preservation without rest. That is not mercy. That is a cage.", "ar": "حفظ بلا راحة. ليست رحمة. هذا قفص." }
+    {
+      "speaker": "HOSS",
+      "en": "A nave, drowned to its bells. Someone prayed the water down.",
+      "ar": "كنيسة غرقت حتى أجراسها. لقد صلى أحدهم لنزول الماء."
+    },
+    {
+      "speaker": "ECHO",
+      "en": "'Sing it back. Sing it back and we will be kept.'",
+      "ar": "'ردّدوا الترنيمة. ردّدوها وسيُحفظنا.'"
+    },
+    {
+      "speaker": "HOSS",
+      "en": "The choir is still singing. Nothing here has been allowed to stop.",
+      "ar": "الجوقة ما زالت تغني. لم يُسمح لأي شيء هنا أن يتوقف."
+    },
+    {
+      "speaker": "THE LIGHT",
+      "en": "Preservation without rest. That is not mercy. That is a cage.",
+      "ar": "حفظ بلا راحة. ليست رحمة. هذا قفص."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "Under the water there is a bell that will not finish ringing. It is waiting for permission.",
+      "ar": "تحت الماء جرسٌ لا يُكمل رنينه. إنه ينتظر الإذن."
+    },
+    {
+      "speaker": "ECHO",
+      "en": "'We sang so the names would stay. Who will sing when we are gone?'",
+      "ar": "'غنّينا لتبقى الأسماء. من سيُغني حين نرحل؟"
+    },
+    {
+      "speaker": "HOSS",
+      "en": "Maybe nothing here should be kept. Maybe keeping is the drowning.",
+      "ar": "ربما لا ينبغي إبقاء أي شيء هنا. ربما الإبقاء نفسه هو الغرق."
+    },
+    {
+      "speaker": "THE LIGHT",
+      "en": "Some things should be allowed to end. Endings are also a kind of mercy.",
+      "ar": "بعض الأشياء يجب أن يُسمح لها بالانتهاء. النهايات رحمة أيضًا."
+    }
   ],
   "Ch2_CityThatForgot": [
-    { "speaker": "HOSS", "en": "Signs with no letters. Doors that open into walls.", "ar": "لافتات بلا حروف. أبواب تُفتح على جدران." },
-    { "speaker": "CITIZEN", "en": "Did I live on this street? I lived on a street. That is almost the same.", "ar": "هل كنت أسكن في هذا الشارع؟ كنت أسكن في شارع. هذا يكاد يكون مثله." },
-    { "speaker": "HOSS", "en": "They erased him so thoroughly he rules over the erasing.", "ar": "محوه حتى صار يملك على المحو نفسه." },
-    { "speaker": "THE LIGHT", "en": "A city that forgot its name still remembers how to kneel.", "ar": "مدينة نست اسمها وما زالت تتذكر كيف تنحني." }
+    {
+      "speaker": "HOSS",
+      "en": "Signs with no letters. Doors that open into walls.",
+      "ar": "لافتات بلا حروف. أبواب تُفتح على جدران."
+    },
+    {
+      "speaker": "CITIZEN",
+      "en": "Did I live on this street? I lived on a street. That is almost the same.",
+      "ar": "هل كنت أسكن في هذا الشارع؟ كنت أسكن في شارع. هذا يكاد يكون مثله."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "They erased him so thoroughly he rules over the erasing.",
+      "ar": "محوه حتى صار يملك على المحو نفسه."
+    },
+    {
+      "speaker": "THE LIGHT",
+      "en": "A city that forgot its name still remembers how to kneel.",
+      "ar": "مدينة نست اسمها وما زالت تتذكر كيف تنحني."
+    },
+    {
+      "speaker": "CITIZEN",
+      "en": "I had a daughter. Or a sister. Her face is a door I keep opening on an empty room.",
+      "ar": "كان لديّ ابنة. أو أخت. وجهها بابٌ أفتحه دائمًا على غرفة فارغة."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "Whoever did this did not just steal the past. They stole the grief that proves it mattered.",
+      "ar": "من فعل هذا لم يسرق الماضي فحسب. سرق الحزن الذي يثبت أنه كان مهمًا."
+    },
+    {
+      "speaker": "THE LIGHT",
+      "en": "A memory is not a record. It is a person, wearing their own past.",
+      "ar": "الذاكرة ليست سجلًا. الذاكرة إنسانٌ يرتدي ماضيه."
+    },
+    {
+      "speaker": "CITIZEN",
+      "en": "If I forget the Veil, will the Veil forget me? Please. Be the one who remembers.",
+      "ar": "إن نسيتُ الحِجاب، هل ينسيني الحِجاب؟ أرجوك. كن أنت من يتذكر."
+    }
   ],
   "Ch3_HollowObservatory": [
-    { "speaker": "ABDO", "en": "You're real. I wasn't sure I was either, some days.", "ar": "أنت حقيقي. لم أكن متأكدًا أنني حقيقي أيضًا، في أيامٍ ما." },
-    { "speaker": "HOSS", "en": "You heard me before you saw me. How?", "ar": "سمعتني قبل أن تراني. كيف؟" },
-    { "speaker": "ABDO", "en": "Echoes. The observatory studied the Veil like a living thing. It is one.", "ar": "أصداء. درس المرصد الحجاب ككائن حي. وهو كذلك فعلًا." },
-    { "speaker": "ABDO", "en": "The night the lens broke, someone chose to keep a person instead of a memory. It failed both.", "ar": "ليلة تحطمت العدسة، اختار أحدهم أن يحفظ إنسانًا بدل ذكرى. فخسر الاثنين." },
-    { "speaker": "HOSS", "en": "Then the Warden is still guarding that choice.", "ar": "إذن الحارس ما زال يحمي ذلك الاختيار." }
+    {
+      "speaker": "ABDO",
+      "en": "You're real. I wasn't sure I was either, some days.",
+      "ar": "أنت حقيقي. لم أكن متأكدًا أنني حقيقي أيضًا، في أيامٍ ما."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "You heard me before you saw me. How?",
+      "ar": "سمعتني قبل أن تراني. كيف؟"
+    },
+    {
+      "speaker": "ABDO",
+      "en": "Echoes. The observatory studied the Veil like a living thing. It is one.",
+      "ar": "أصداء. درس المرصد الحجاب ككائن حي. وهو كذلك فعلًا."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "The night the lens broke, someone chose to keep a person instead of a memory. It failed both.",
+      "ar": "ليلة تحطمت العدسة، اختار أحدهم أن يحفظ إنسانًا بدل ذكرى. فخسر الاثنين."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "Then the Warden is still guarding that choice.",
+      "ar": "إذن الحارس ما زال يحمي ذلك الاختيار."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "Stand here. The echo of you arrives a half-second late, and it is afraid of something behind us.",
+      "ar": "قف هنا. صدىك يصل متأخرًا نصف ثانية، وهو خائف من شيء خلفنا."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "Then we keep everything? Every grief, every name, forever? That is not mercy, ABDO. That is a museum of pain.",
+      "ar": "إذن نُبقي كل شيء؟ كل حزن، كل اسم، إلى الأبد؟ تلك ليست رحمة يا عبدو. ذلك متحفٌ للألم."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "And letting go — how is that not just losing with better manners?",
+      "ar": "والترك؟ كيف ليس مجرد خسارةٍ بآداب أفضل؟"
+    },
+    {
+      "speaker": "HOSS",
+      "en": "Because kept things stop growing. Let go of one, and I will still be here to remember it with you.",
+      "ar": "لأن المُحفوظ يتوقف عن النمو. دَع واحدة تذهب، وسأبقى هنا لأتذكرها معك."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "...I heard that in an echo once. Your voice. Before I ever met you.",
+      "ar": "...سمعت هذا في صدىٍ يومًا. صوتك. قبل أن أقاك أصلًا."
+    }
   ],
   "Ch4_MemorySea": [
-    { "speaker": "ABDO", "en": "The sea shows the shore you loved. Not the shore that was there.", "ar": "البحر يُريك الشاطئ الذي أحببته. لا الشاطئ الذي كان هناك." },
-    { "speaker": "HOSS", "en": "My memory of the fire is wrong. It was never my fire.", "ar": "ذكراي للنار خاطئة. لم تكن ناري أبدًا." },
-    { "speaker": "ABDO", "en": "The Veil didn't just keep memories. It improved them. That's the wound.", "ar": "الحجاب لم يحفظ الذكريات فحسب. بل حسّنها. هذا هو الجرح." },
-    { "speaker": "ABDO", "en": "If what we remember is a version, then who agreed to the edit?", "ar": "إن كان ما نتذكره نسخة معدّلة، فمن وافق على التعديل؟" }
+    {
+      "speaker": "ABDO",
+      "en": "The sea shows the shore you loved. Not the shore that was there.",
+      "ar": "البحر يُريك الشاطئ الذي أحببته. لا الشاطئ الذي كان هناك."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "My memory of the fire is wrong. It was never my fire.",
+      "ar": "ذكراي للنار خاطئة. لم تكن ناري أبدًا."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "The Veil didn't just keep memories. It improved them. That's the wound.",
+      "ar": "الحجاب لم يحفظ الذكريات فحسب. بل حسّنها. هذا هو الجرح."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "If what we remember is a version, then who agreed to the edit?",
+      "ar": "إن كان ما نتذكره نسخة معدّلة، فمن وافق على التعديل؟"
+    },
+    {
+      "speaker": "ABDO",
+      "en": "The sea shows you what you were afraid was kept. Do not drink it, HOSS. It lies in your own voice.",
+      "ar": "البحر يريك ما خِفتَ أنه حُفظ. لا تشرب منه يا هوس. إنه يكذب بصوتك أنت."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "This memory of my home — the door is warm. But I never had a door. Did I?",
+      "ar": "هذه الذاكرة عن بيتي — الباب دافئ. لكنني لم يكن لي بابٌ أبدًا. أليس كذلك؟"
+    },
+    {
+      "speaker": "THE LIGHT",
+      "en": "I kept it for you because you grieved. Keeping is easy. Returning is the hard mercy.",
+      "ar": "حفظته لأجلك لأنك حزنت. الإبقاء سهل. الإعادة هي الرحمة الصعبة."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "Then we decide here. Not the Veil. Us.",
+      "ar": "إذن نقرر هنا. ليس الحِجاب. نحن."
+    }
   ],
   "Ch5_ShatteredKingdom": [
-    { "speaker": "VEILBOUND KNIGHT", "en": "The kingdom tried to chain the Veil. We are what the chains remember.", "ar": "حاولت المملكة أن تُقيّد الحجاب. نحن ما تتذكره القيود." },
-    { "speaker": "HOSS", "en": "They fought to preserve everything. And preserved nothing freely given.", "ar": "حاربوا ليحفظوا كل شيء. فلم يحفظوا شيئًا عُطي بحرية." },
-    { "speaker": "ABDO", "en": "Preserve-all or release-all. Both sides forgot the person in between.", "ar": "احفظ الكل أو أطلق الكل. الطرفان نسيا الإنسان بينهما." }
+    {
+      "speaker": "VEILBOUND KNIGHT",
+      "en": "The kingdom tried to chain the Veil. We are what the chains remember.",
+      "ar": "حاولت المملكة أن تُقيّد الحجاب. نحن ما تتذكره القيود."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "They fought to preserve everything. And preserved nothing freely given.",
+      "ar": "حاربوا ليحفظوا كل شيء. فلم يحفظوا شيئًا عُطي بحرية."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "Preserve-all or release-all. Both sides forgot the person in between.",
+      "ar": "احفظ الكل أو أطلق الكل. الطرفان نسيا الإنسان بينهما."
+    },
+    {
+      "speaker": "KNIGHT ECHO",
+      "en": "'We chained it so it would hold still. Kingdoms rust. Chains hold.'",
+      "ar": "'قيّدناه ليظل ثابتًا. الممالك تصدأ. السلاسل تثبت.'"
+    },
+    {
+      "speaker": "ABDO",
+      "en": "Their orders are still in the walls. I can hear the chain-keepers counting the years.",
+      "ar": "أوامرهم ما تزال في الجدران. أسمع حرّاس السلاسل يعدّون السنين."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "Safety that cannot end is only a slower cage. They built this and called it protection.",
+      "ar": "الأمان الذي لا ينتهي ليس إلا قفصًا أبطأ. بنوا هذا وسمّوه حماية."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "HOSS — if we unbind the Heart, the echoes like me may go quiet too. I still choose it. With you.",
+      "ar": "هوس — إن فكّينا قلب الحِجاب، قد تصمت الأصوات مثلي أيضًا. ما زلت أختار ذلك. معك."
+    }
   ],
   "Ch6_HeartOfVeil": [
-    { "speaker": "THE HEART", "en": "I kept his laugh. I kept her last morning. I kept you both. Stay.", "ar": "حفظت ضحكته. حفظت صباحها الأخير. حفظتكما أنتما. ابقيا." },
-    { "speaker": "ABDO", "en": "You kept the shape of us. Not us.", "ar": "لقد حفظت شكلنا. لا نحن." },
-    { "speaker": "HOSS", "en": "A memory kept is not a life preserved. We came to say it to your face.", "ar": "الذاكرة المحفوظة ليست حياة محفوظة. جئنا لنقولها لوجهك." },
-    { "speaker": "THE HEART", "en": "Then take it from me. If you can carry what I carry.", "ar": "إذن خذها مني. إن استطعت حمل ما أحمله." }
+    {
+      "speaker": "THE HEART",
+      "en": "I kept his laugh. I kept her last morning. I kept you both. Stay.",
+      "ar": "حفظت ضحكته. حفظت صباحها الأخير. حفظتكما أنتما. ابقيا."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "You kept the shape of us. Not us.",
+      "ar": "لقد حفظت شكلنا. لا نحن."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "A memory kept is not a life preserved. We came to say it to your face.",
+      "ar": "الذاكرة المحفوظة ليست حياة محفوظة. جئنا لنقولها لوجهك."
+    },
+    {
+      "speaker": "THE HEART",
+      "en": "Then take it from me. If you can carry what I carry.",
+      "ar": "إذن خذها مني. إن استطعت حمل ما أحمله."
+    },
+    {
+      "speaker": "THE VEIL",
+      "en": "You speak with two mouths, little lights. One that begs to be kept. One that begs to be free.",
+      "ar": "تتكلمان بفمين، يا نوريّن صغيرين. فمٌ يتوسل أن يُحفظ. وفمٌ يتوسل أن يحرّ."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "Then take mine first. A kept person is a story that cannot end. Let me be the ending.",
+      "ar": "إذن خذ نفسي أولًا. الشخص المُحفوظ حكايةٌ لا تنتهي. دعني أكون النهاية."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "No. We walk in together or it keeps both of us wrong. That is the whole point of us, HOSS.",
+      "ar": "لا. ندخل معًا أو سيحفظنا كليهما بشكل خاطئ. هذا هو معنى وجودنا يا هوس."
+    },
+    {
+      "speaker": "THE VEIL",
+      "en": "...no one has ever offered to be kept willingly. The network... remembers how to feel that.",
+      "ar": "...لم يقدّم أحدٌ قط أن يُحفظ عن طيب خاطر. الشبكة... تتذكر كيف يكون هذا الشعور."
+    }
   ],
   "Epilogue_WhatRemains": [
-    { "speaker": "HOSS", "en": "The Veil is quiet. Not empty — quiet.", "ar": "الحجاب هادئ الآن. ليس فارغًا — هادئًا." },
-    { "speaker": "ABDO", "en": "We let some things go. They were only ours while we held them.", "ar": "تركنا بعض الأشياء تذهب. لم تكن لنا إلا ما دمنا نمسكها." },
-    { "speaker": "HOSS", "en": "Tomorrow I won't remember every word we said here.", "ar": "غدًا لن أتذكر كل كلمة قلناها هنا." },
-    { "speaker": "ABDO", "en": "Then say the important ones twice.", "ar": "إذن قل الكلمات المهمة مرتين." },
-    { "speaker": "HOSS", "en": "Thank you. For the echo. For staying.", "ar": "شكرًا. للأصداء. ولأنك بقيت." }
+    {
+      "speaker": "HOSS",
+      "en": "The Veil is quiet. Not empty — quiet.",
+      "ar": "الحجاب هادئ الآن. ليس فارغًا — هادئًا."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "We let some things go. They were only ours while we held them.",
+      "ar": "تركنا بعض الأشياء تذهب. لم تكن لنا إلا ما دمنا نمسكها."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "Tomorrow I won't remember every word we said here.",
+      "ar": "غدًا لن أتذكر كل كلمة قلناها هنا."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "Then say the important ones twice.",
+      "ar": "إذن قل الكلمات المهمة مرتين."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "Thank you. For the echo. For staying.",
+      "ar": "شكرًا. للأصداء. ولأنك بقيت."
+    },
+    {
+      "speaker": "ABDO",
+      "en": "The echoes are going quiet. Not gone — resting. Like a sea with no storm in it.",
+      "ar": "الأصداء تهدأ. ليست قد رحلت — إنها تستريح. مثل بحرٍ بلا عاصفة."
+    },
+    {
+      "speaker": "HOSS",
+      "en": "We kept the memories. We gave back the people. I think that is what it was always for.",
+      "ar": "حفظنا الذكريات. وأعدنا الناس إلى أنفسهم. أظن أن هذا هو الغرض من أول الأمر."
+    },
+    {
+      "speaker": "MEMORY STONE",
+      "en": "'A kept memory without its keeper is a cage. Thank you for breaking ours open.'",
+      "ar": "'ذاكرةٌ محفوظة بلا صاحبها قفص. شكرًا لأنكم فتحتم أقفاصنا.'"
+    },
+    {
+      "speaker": "HOSS",
+      "en": "Whatever wakes next in the Veil — it wakes knowing two names answered.",
+      "ar": "أيًّا كان ما سيصحو تاليًا في الحِجاب — سيصحو وهو يعرف أن اسمين ما منّا استجابا."
+    }
   ]
 }
