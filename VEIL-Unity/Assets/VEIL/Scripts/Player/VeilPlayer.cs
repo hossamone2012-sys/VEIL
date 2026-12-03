@@ -123,6 +123,7 @@ namespace VEIL.Player
 
             UpdateGrounded();
             UpdateFacing();
+            TickSurfaceAudio();
 
             if (_knockbackTimer > 0f)
             {
@@ -181,12 +182,30 @@ namespace VEIL.Player
         {
             Gameplay.VfxPool.Play("vfx_dust", transform.position + Vector3.down * 0.45f,
                 new Color(0.85f, 0.88f, 0.95f, 0.9f), 0.8f, 5, 12f);
+            Audio.VeilAudioManager.Play("land");
         }
 
         private void OnDashedVfx()
         {
             Gameplay.VfxPool.Play("vfx_dash", transform.position,
                 new Color(0.5f, 0.9f, 1f, 0.8f), 1f, 5, 14f);
+            Audio.VeilAudioManager.Play("dash");
+        }
+
+        private Audio.VeilSurfaceAudio _surface;
+
+        private void TickSurfaceAudio()
+        {
+            if (_surface == null) _surface = GetComponent<Audio.VeilSurfaceAudio>() ?? gameObject.AddComponent<Audio.VeilSurfaceAudio>();
+            string regionKey = null;
+            var gm = Core.GameManager.Instance;
+            if (gm != null && gm.SceneFlow != null)
+            {
+                var node = World.VeilRoomGraph.Get(gm.SceneFlow.CurrentSceneName);
+                if (node != null) regionKey = node.RegionKey;
+            }
+            bool sprinting = Mathf.Abs(_moveInput.x) > 0.85f;
+            _surface.Tick(IsGrounded, sprinting, regionKey);
         }
 
         private void UpdateGrounded()
@@ -221,6 +240,7 @@ namespace VEIL.Player
             if (MovementMath.CoyoteActive(_timeSinceGrounded, config.coyoteTime))
             {
                 DoJump(config.jumpVelocity);
+                Audio.VeilAudioManager.Play("jump");
             }
             else if (IsWallSliding || TimeSinceTouchingWall() < config.wallStickTime)
             {
@@ -233,12 +253,14 @@ namespace VEIL.Player
                 _timeSinceJumpPressed = 999f;
                 _jumpCutApplied = false;
                 WallJumped?.Invoke(away);
+                Audio.VeilAudioManager.Play("jump");
             }
             else if (DoubleJumpUnlocked && AirJumpsLeft > 0)
             {
                 AirJumpsLeft--;
                 DoJump(config.jumpVelocity * 0.92f);
                 AirJumped?.Invoke(AirJumpsLeft);
+                Audio.VeilAudioManager.Play("doublejump");
             }
         }
 
@@ -309,6 +331,7 @@ namespace VEIL.Player
         private void OnDamaged(DamageInfo info, int remaining)
         {
             HealthChanged?.Invoke(remaining, _health.MaxHealth);
+            Audio.VeilAudioManager.Play("hurt");
             float dir = transform.position.x < info.SourcePosition.x ? -1f : 1f;
             ApplyKnockback(new Vector2(dir * Mathf.Max(3f, Mathf.Abs(info.Knockback.x)),
                 Mathf.Max(2.5f, info.Knockback.y)));
@@ -329,6 +352,8 @@ namespace VEIL.Player
         private void OnDied()
         {
             Defeated?.Invoke();
+            Audio.VeilAudioManager.Play("death");
+            if (Audio.VeilMusicDirector.Instance != null) Audio.VeilMusicDirector.Instance.PlayTrack("gameover");
             Core.GameEvents.RaisePlayerDied();
         }
 

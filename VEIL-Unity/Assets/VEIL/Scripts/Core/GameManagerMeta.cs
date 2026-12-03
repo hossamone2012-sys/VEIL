@@ -10,7 +10,7 @@ namespace VEIL.Core
 
         public static readonly HashSet<string> DiscoveredRegions = new HashSet<string>();
 
-        private void RegisterRegionDiscovery(string sceneName)
+        public void RegisterRegionDiscovery(string sceneName)
         {
             if (string.IsNullOrEmpty(sceneName) || sceneName == "Bootstrap") return;
             if (DiscoveredRegions.Add(sceneName))

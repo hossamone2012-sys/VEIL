@@ -25,7 +25,7 @@ MonoBehaviour:
     probeSamplingDebugTexture: {fileID: 0}
     probeVolumeBlendStatesCS: {fileID: 0}
   m_RendererFeatures:
-  - {fileID: 4532758977823534037}
+  - {fileID: 4166613292593629995}
   m_RendererFeatureMap: 
   m_UseNativeRenderPass: 0
   m_LayerMask:
@@ -57,7 +57,7 @@ MonoBehaviour:
   m_PostProcessData: {fileID: 0}
   m_DefaultMaterialType: 0
   m_DefaultCustomMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
---- !u!114 &4532758977823534037
+--- !u!114 &4166613292593629995
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

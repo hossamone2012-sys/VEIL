@@ -1,5 +1,17 @@
 {
   "dependencies": {
+    "com.produktivkeller.simple-audio-solution": {
+      "version": "file:com.produktivkeller.simple-audio-solution",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
+    "com.produktivkeller.simple-coroutines": {
+      "version": "file:com.produktivkeller.simple-coroutines",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
     "com.sss13594.light2d": {
       "version": "file:com.sss13594.light2d",
       "depth": 0,

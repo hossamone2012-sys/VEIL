@@ -2,6 +2,8 @@
   "dependencies": {
     "com.unity.render-pipelines.universal": "17.3.0",
     "com.sss13594.light2d": "file:com.sss13594.light2d",
+    "com.produktivkeller.simple-audio-solution": "file:com.produktivkeller.simple-audio-solution",
+    "com.produktivkeller.simple-coroutines": "file:com.produktivkeller.simple-coroutines",
     "com.unity.shadergraph": "17.3.0",
     "com.unity.inputsystem": "1.20.1",
     "com.unity.cinemachine": "3.1.8",

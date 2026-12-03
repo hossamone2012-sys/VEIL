@@ -54,6 +54,7 @@ namespace VEIL.Enemies
             HealthComponent.SetTeam(Team.Enemy);
             HealthComponent.Damaged += OnHurt;
             HealthComponent.Died += OnDead;
+            StateEntered += OnStateAudio;
             if (edgeProbe == null)
             {
                 var go = new GameObject("EdgeProbe");
@@ -84,6 +85,23 @@ namespace VEIL.Enemies
             State = next;
             StateTimer = 0f;
             StateEntered?.Invoke(next);
+        }
+
+        private void OnStateAudio(EnemyState entered)
+        {
+            switch (entered)
+            {
+                case EnemyState.Detect:
+                    Audio.VeilAudioManager.Play("detect", transform.position);
+                    Audio.VeilMusicDirector.NotifyCombatEngaged();
+                    break;
+                case EnemyState.Attack:
+                    Audio.VeilAudioManager.Play("attack", transform.position);
+                    break;
+                case EnemyState.Patrol:
+                    Audio.VeilMusicDirector.NotifyCombatDisengaged();
+                    break;
+            }
         }
 
         protected virtual void Update()
@@ -195,6 +213,8 @@ namespace VEIL.Enemies
         protected virtual void OnDead()
         {
             SetState(EnemyState.Dead);
+            Audio.VeilMusicDirector.NotifyCombatDisengaged();
+            Audio.VeilAudioManager.Play("enemy_die", transform.position);
             Body.linearVelocity = Vector2.zero;
             foreach (var col in GetComponentsInChildren<Collider2D>()) col.enabled = false;
             Core.GameEvents.RaiseEnemyDefeated(this);

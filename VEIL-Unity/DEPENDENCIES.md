@@ -95,3 +95,25 @@ Seven candidate graphics/environment repositories were cloned and inspected at s
 
 **Decision: one new dependency (`com.sss13594.light2d`, MIT).** Everything else was either
 already implemented better in VEIL, 3D-only, unlicensed, or redundant.
+
+## Audio & world-connectivity scan (December 2026)
+
+Seven candidate repositories were cloned to a scratch directory and inspected at source
+level (LICENSE, package.json, asmdef files, API surface, batchmode behavior):
+
+| Repository | License (verified) | Unity 6 / Android | Decision |
+|---|---|---|---|
+| [PRODUKTIVKELLER/simple-audio-solution](https://github.com/PRODUKTIVKELLER/simple-audio-solution) | MIT (v0.2.11, UPM) | Yes | **APPROVED** — integrated as local UPM package `com.produktivkeller.simple-audio-solution`. Used directly: `SoundEvent` (MonoBehaviour event definition: volume/pitch Vector2 ranges, maxInstances, StealingMode, random/shuffle multi-clip) + `SoundEventInstanceManager.GetInstance().CreateOneShotSoundEventInstance(...)` (voice limits + stealing). Its `SoundAccess` singleton and persistence layer are deliberately **NOT** used — `LoadVolume` zeroes volumes in batchmode and the key hierarchy expects "Intern - *" mixer groups; VEIL bakes channel volumes into `SoundEvent.volume` refreshed from `VeilSettings.SettingsChanged` instead. |
+| [PRODUKTIVKELLER/simple-coroutines](https://github.com/PRODUKTIVKELLER/simple-coroutines) | MIT | Yes | **APPROVED** — dependency package of the above, installed as local UPM package. |
+| [AndriiSviatenko/Prime-Audio-System](https://github.com/AndriiSviatenko/Prime-Audio-System) | MIT | Sample project bundles DOTween | **REFERENCE ONLY** — architecture studied (channel routing, event registry); VEIL's own manager covers the same ground without the extra dependency. |
+| [VilleOjala/FMOD-Unity-Tools](https://github.com/VilleOjala/FMOD-Unity-Tools) | MIT | Requires FMOD middleware + FMOD Studio project | **REJECTED** — commercial middleware dependency; directive forbids unverified external runtime licensing. |
+| [bitemdev/com.bitemdev.audio-engine](https://github.com/bitemdev/com.bitemdev.audio-engine) | **none found** (no LICENSE file, GitHub API license: null) | n/a | **REJECTED** — no license = all rights reserved by default. |
+| [lbarimi/metroidvania-studio](https://github.com/lbarimi/metroidvania-studio) | MIT | Browser map editor with JSON export | **REFERENCE ONLY** — schema studied; VEIL ships its own authored `VeilRoomGraph` (compile-time topology, no import step to break). |
+| [SuperValou/SceneLoading](https://github.com/SuperValou/SceneLoading) | **none found** (GitHub API license: null) | targets 2019.4 | **REJECTED** — no license + outdated; VEIL keeps `SceneFlow` (fade + additive load/unload, Bootstrap persistence). |
+| [OndrejNepozitek/Edgar-Unity](https://github.com/OndrejNepozitek/Edgar-Unity) | MIT | Procedural dungeon focus | **REJECTED** as dependency — free version lacks the platformer generator and VEIL's campaign must stay intentionally authored; graph concepts noted. |
+
+**New dependencies: 2 (both MIT, both `produktivkeller` audio packages).**
+World connectivity, room state, minimap and music direction are native VEIL systems
+(`VeilRoomGraph`, `VeilMusicDirector`, `VeilAudioManager`, `VeilSurfaceAudio`,
+`VeilVoiceQueue`, `MapScreen` node view) because no inspected repo provides an
+authored-topology Metroidvania room graph with state preservation under MIT.

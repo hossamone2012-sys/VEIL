@@ -20,6 +20,9 @@ namespace VEIL.UI
         private void Start()
         {
             var gm = Core.GameManager.Instance;
+            Audio.VeilAudioManager.EnsureExists();
+            Audio.VeilMusicDirector.EnsureExists();
+            Audio.VeilMusicDirector.Instance?.PlayMenu();
             if (newGameButton != null) newGameButton.onClick.AddListener(() => gm.StartNewGame());
             if (continueButton != null)
             {
@@ -31,6 +34,26 @@ namespace VEIL.UI
             if (joinButton != null) joinButton.onClick.AddListener(OnJoin);
             if (languageButton != null) languageButton.onClick.AddListener(ToggleLanguage);
             if (quitButton != null) quitButton.onClick.AddListener(() => gm.QuitGame());
+            WireAudioFeedback();
+        }
+
+        private void WireAudioFeedback()
+        {
+            var buttons = new[] { newGameButton, continueButton, hostButton, joinButton, languageButton, quitButton };
+            foreach (var button in buttons)
+            {
+                if (button == null) continue;
+                var trigger = button.gameObject.GetComponent<UnityEngine.EventSystems.EventTrigger>()
+                    ?? button.gameObject.AddComponent<UnityEngine.EventSystems.EventTrigger>();
+                var entry = new UnityEngine.EventSystems.EventTrigger.Entry
+                {
+                    eventID = UnityEngine.EventSystems.EventTriggerType.PointerEnter,
+                    callback = new UnityEngine.EventSystems.EventTrigger.TriggerEvent(),
+                };
+                entry.callback.AddListener(_ => Audio.VeilAudioManager.Play("ui_hover"));
+                trigger.triggers.Add(entry);
+                button.onClick.AddListener(() => Audio.VeilAudioManager.Play("ui_back"));
+            }
         }
 
         private void OnHost()

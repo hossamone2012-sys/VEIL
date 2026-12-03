@@ -135,6 +135,47 @@ namespace VEIL.EditorTools
             Debug.Log($"VEIL: imported and sliced {count} sprite sheets.");
         }
 
+        [MenuItem("VEIL/Assets/Import Audio Settings", priority = 21)]
+        public static void ImportAudioSettings()
+        {
+            const string audioDir = "Assets/VEIL/Resources/Audio";
+            if (!Directory.Exists(audioDir)) return;
+            int music = 0, sfx = 0;
+            foreach (var path in Directory.GetFiles(audioDir, "*.wav"))
+            {
+                var importer = (AudioImporter)AssetImporter.GetAtPath(path);
+                if (importer == null) continue;
+                string file = Path.GetFileName(path);
+                bool isLongForm = file.StartsWith("music_") || file.StartsWith("amb_");
+                importer.forceToMono = true;
+                var settings = importer.defaultSampleSettings;
+                settings.loadType = isLongForm ? AudioClipLoadType.Streaming : AudioClipLoadType.CompressedInMemory;
+                settings.preloadAudioData = !isLongForm;
+                importer.defaultSampleSettings = settings;
+                if (isLongForm)
+                {
+                    var android = importer.GetOverrideSampleSettings("Android");
+                    android.compressionFormat = AudioCompressionFormat.Vorbis;
+                    android.quality = 0.72f;
+                    importer.SetOverrideSampleSettings("Android", android);
+                    var standalone = importer.GetOverrideSampleSettings("Standalone");
+                    standalone.compressionFormat = AudioCompressionFormat.Vorbis;
+                    standalone.quality = 0.8f;
+                    importer.SetOverrideSampleSettings("Standalone", standalone);
+                    music++;
+                }
+                else
+                {
+                    var android = importer.GetOverrideSampleSettings("Android");
+                    android.compressionFormat = AudioCompressionFormat.ADPCM;
+                    importer.SetOverrideSampleSettings("Android", android);
+                    sfx++;
+                }
+                importer.SaveAndReimport();
+            }
+            Debug.Log($"VEIL: audio import settings applied — {music} streaming tracks, {sfx} compressed one-shots.");
+        }
+
         private static int CellHeight(string enemyName)
         {
             switch (enemyName)
@@ -420,6 +461,6 @@ namespace VEIL.EditorTools
             AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>($"{AnimRoot}/Enemies/{baseName}.controller");
 
         public static AudioClip LoadAudio(string fileName) =>
-            AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/VEIL/Audio/{fileName}");
+            AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/VEIL/Resources/Audio/{fileName}");
     }
 }

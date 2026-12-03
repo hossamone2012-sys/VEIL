@@ -47,6 +47,7 @@ namespace VEIL.Bosses
             HealthComponent = GetComponent<Health>();
             HealthComponent.SetTeam(Team.Enemy);
             HealthComponent.Died += OnDefeated;
+            PhaseEntered += OnPhaseAudio;
             if (phases.Count == 0)
             {
                 phases.Add(new PhaseConfig { phaseName = "PHASE I", healthThreshold = 0.5f, attackInterval = 2.2f });
@@ -66,7 +67,17 @@ namespace VEIL.Bosses
             Engaged = true;
             PhaseIndex = 0;
             Core.GameEvents.RaiseBossEngaged(this);
+            Audio.VeilAudioManager.Play("boss_roar", transform.position);
+            Audio.VeilMusicDirector.Instance?.PlayBoss(BossMusicName);
             PhaseEntered?.Invoke(PhaseIndex);
+        }
+
+        /// <summary>Prefab-derived music key (e.g. "DrownedChoir(Clone)" → "DrownedChoir").</summary>
+        private string BossMusicName => gameObject.name.Replace("(Clone)", string.Empty).Trim();
+
+        private void OnPhaseAudio(int phase)
+        {
+            Audio.VeilAudioManager.Play("boss_phase", transform.position);
         }
 
         protected virtual void Update()
@@ -123,6 +134,12 @@ namespace VEIL.Bosses
         {
             Engaged = false;
             Body.linearVelocity = Vector2.zero;
+            Audio.VeilAudioManager.Play("boss_defeat", transform.position);
+            string sceneName = Core.GameManager.Instance != null && Core.GameManager.Instance.SceneFlow != null
+                ? Core.GameManager.Instance.SceneFlow.CurrentSceneName : null;
+            var node = World.VeilRoomGraph.Get(sceneName);
+            if (node != null && Audio.VeilMusicDirector.Instance != null)
+                Audio.VeilMusicDirector.Instance.ReturnToRegionMusic(node.MusicTrack);
             Core.GameEvents.RaiseBossDefeated(this);
         }
     }

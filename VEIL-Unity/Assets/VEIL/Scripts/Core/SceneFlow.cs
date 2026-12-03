@@ -41,8 +41,22 @@ namespace VEIL.Core
             CurrentSceneName = sceneName;
             var active = SceneManager.GetSceneByName(sceneName);
             if (active.IsValid()) SceneManager.SetActiveScene(active);
+            OnRoomEntered(sceneName);
             yield return _fader.FadeTo(0f);
             IsLoading = false;
+        }
+
+        private void OnRoomEntered(string sceneName)
+        {
+            var node = World.VeilRoomGraph.OnRoomEntered(sceneName);
+            if (node == null) return;
+
+            Audio.VeilAudioManager.EnsureExists();
+            var director = Audio.VeilMusicDirector.Instance;
+            if (director == null) return;
+            director.ExitBossState();
+            if (node.ChapterId == "epilogue") director.PlayEpilogue();
+            else director.PlayRegion(node.MusicTrack);
         }
     }
 }

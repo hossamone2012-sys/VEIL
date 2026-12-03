@@ -41,6 +41,8 @@ namespace VEIL.EditorTools
             VeilVisualExpansion.EnsureLight2DFeature();
             Debug.Log("VEIL CI: importing and slicing sprites...");
             VeilAssetPipeline.ImportSprites();
+            Debug.Log("VEIL CI: configuring audio import settings...");
+            VeilAssetPipeline.ImportAudioSettings();
             Debug.Log("VEIL CI: building animation clips and controllers...");
             VeilAssetPipeline.BuildAnimations();
             VeilAssetPipeline.CreateProfiles();

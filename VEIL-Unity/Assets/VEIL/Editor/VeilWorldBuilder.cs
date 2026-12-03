@@ -523,7 +523,6 @@ namespace VEIL.EditorTools
             var go = new GameObject("RegionAmbience", typeof(World.RegionAmbience));
             var ambience = go.GetComponent<World.RegionAmbience>();
             var so = new SerializedObject(ambience);
-            so.FindProperty("music").objectReferenceValue = VeilAssetPipeline.LoadAudio(spec.music);
             so.FindProperty("ambience").objectReferenceValue = VeilAssetPipeline.LoadAudio(spec.ambience);
             so.ApplyModifiedPropertiesWithoutUndo();
         }

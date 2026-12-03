@@ -39,6 +39,12 @@ namespace VEIL.Audio
 
         public void Play(string id)
         {
+            // Central registry first (channels, voice limits, variants); legacy entries only as fallback.
+            if (VeilAudioManager.Instance != null && VeilAudioManager.Instance.HasEvent(id))
+            {
+                VeilAudioManager.Play(id);
+                return;
+            }
             if (_map.TryGetValue(id, out var e) && _source != null)
                 _source.PlayOneShot(e.clip, e.volume * Core.VeilSettings.SfxVolume);
         }
