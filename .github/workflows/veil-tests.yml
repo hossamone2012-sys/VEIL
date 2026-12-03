@@ -1,0 +1,46 @@
+name: VEIL — EditMode Tests (reusable)
+
+# Reusable workflow (workflow_call ONLY). It cannot be started manually or by
+# push events, so tests can never be skipped or run against a different commit
+# than the pipeline orchestrator (veil-pipeline.yml), which resolves this file
+# from the caller's exact commit.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  editmode-tests:
+    name: EditMode Tests (Unity 6000.3.29f1)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run EditMode tests
+        uses: game-ci/unity-test-runner@v4
+        id: tests
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 6000.3.29f1
+          projectPath: VEIL-Unity
+          testMode: EditMode
+          artifactsPath: TestResults
+          customImage: unityci/editor:ubuntu-6000.3.29f1-base-4.0.0
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload test results artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VEIL-EditMode-TestResults
+          path: ${{ steps.tests.outputs.artifactsPath }}
+          retention-days: 14

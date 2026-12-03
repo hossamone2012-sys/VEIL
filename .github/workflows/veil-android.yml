@@ -1,0 +1,87 @@
+name: VEIL — Android Build (reusable)
+
+# Reusable workflow (workflow_call ONLY). Started exclusively by the pipeline
+# orchestrator after the Windows build succeeds, always at the orchestrator's
+# exact commit.
+#
+# Three Unity invocations: Prepare (URP define, set for the Android build
+# target too), Construct (generate the full game inside the editor), then
+# Build (BuildPipeline.BuildPlayer -> APK, debug-signed for the first builds).
+# The Library folder is cached so pass 3 does not re-import assets.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    name: Build Android APK (Unity 6000.3.29f1)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: VEIL-Unity/Library
+          key: veil-lib-Android-${{ hashFiles('VEIL-Unity/Packages/manifest.json') }}
+          restore-keys: veil-lib-Android-
+          save-always: true
+
+      - name: Unity pass 1 — Prepare (URP define)
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          projectPath: VEIL-Unity
+          buildMethod: VEIL.EditorTools.VeilCiBuild.Prepare
+          customImage: unityci/editor:ubuntu-6000.3.29f1-android-4.0.0
+          manualExit: true
+
+      - name: Unity pass 2 — Construct project content
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          projectPath: VEIL-Unity
+          buildMethod: VEIL.EditorTools.VeilCiBuild.Construct
+          customImage: unityci/editor:ubuntu-6000.3.29f1-android-4.0.0
+          manualExit: true
+
+      - name: Unity pass 3 — Build player
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          projectPath: VEIL-Unity
+          buildMethod: VEIL.EditorTools.VeilCiBuild.BuildAndroid
+          customImage: unityci/editor:ubuntu-6000.3.29f1-android-4.0.0
+          manualExit: true
+
+      - name: Verify build output exists
+        run: |
+          echo "--- build/Android ---"
+          ls -la VEIL-Unity/build/Android
+          find VEIL-Unity/build/Android -type f -name '*.apk' | grep -q . \
+            || (echo "ERROR: no .apk was produced" && exit 1)
+
+      - name: Upload Android build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VEIL-Android-Build
+          path: VEIL-Unity/build/Android
+          retention-days: 14

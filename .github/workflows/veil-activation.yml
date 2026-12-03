@@ -1,0 +1,43 @@
+name: VEIL — Unity Activation File (.alf)
+
+# Standalone, secret-free workflow: generates a Unity manual activation
+# request (.alf) from the exact same Docker image + Unity version that the
+# build workflows use. Run it manually from the Actions tab, download the
+# artifact, convert it to a .ulf at https://license.unity3d.com/manual,
+# then store the .ulf content in the UNITY_LICENSE repository secret.
+# No repository secrets are read or required by this workflow.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-alf:
+    name: Generate Unity_v6000.3.29f1.alf
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate manual activation file
+        run: |
+          mkdir -p "${GITHUB_WORKSPACE}/activation"
+          docker run --rm \
+            -v "${GITHUB_WORKSPACE}/activation:/activation" \
+            -w /activation \
+            unityci/editor:ubuntu-6000.3.29f1-base-4.0.0 \
+            /opt/unity/editors/6000.3.29f1/Editor/Unity \
+              -batchmode -nographics -quit \
+              -createManualActivationFile \
+              -logFile /activation/generation.log || true
+          echo "--- activation directory ---"
+          ls -la "${GITHUB_WORKSPACE}/activation"
+          test -f "${GITHUB_WORKSPACE}/activation"/Unity_v*.alf \
+            || (echo "ERROR: no .alf file was produced; inspect generation.log" && exit 1)
+
+      - name: Upload .alf artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VEIL-Unity-Activation-alf
+          path: activation/
+          retention-days: 14

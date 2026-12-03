@@ -1,0 +1,90 @@
+name: VEIL — Windows Build (reusable)
+
+# Reusable workflow (workflow_call ONLY). Started exclusively by the pipeline
+# orchestrator after EditMode tests succeed, always at the orchestrator's
+# exact commit — the built EXE can never differ from the tested code.
+#
+# Three Unity invocations, all inside the same licensed GameCI container flow:
+#   1. Prepare    — writes the VEIL_URP scripting define (needs its own compile pass)
+#   2. Construct  — generates the whole game inside the editor (sprites, clips,
+#                   prefabs, campaign scenes, build settings) — the repository
+#                   ships none of these pre-generated
+#   3. Build      — BuildPipeline.BuildPlayer to a deterministic output path
+# The Library folder is cached so pass 3 does not re-import assets.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Build StandaloneWindows64 (Unity 6000.3.29f1)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: VEIL-Unity/Library
+          key: veil-lib-Windows-${{ hashFiles('VEIL-Unity/Packages/manifest.json') }}
+          restore-keys: veil-lib-Windows-
+          save-always: true
+
+      - name: Unity pass 1 — Prepare (URP define)
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: StandaloneWindows64
+          projectPath: VEIL-Unity
+          buildMethod: VEIL.EditorTools.VeilCiBuild.Prepare
+          customImage: unityci/editor:ubuntu-6000.3.29f1-windows-mono-4.0.0
+          manualExit: true
+
+      - name: Unity pass 2 — Construct project content
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: StandaloneWindows64
+          projectPath: VEIL-Unity
+          buildMethod: VEIL.EditorTools.VeilCiBuild.Construct
+          customImage: unityci/editor:ubuntu-6000.3.29f1-windows-mono-4.0.0
+          manualExit: true
+
+      - name: Unity pass 3 — Build player
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: StandaloneWindows64
+          projectPath: VEIL-Unity
+          buildMethod: VEIL.EditorTools.VeilCiBuild.BuildStandaloneWindows64
+          customImage: unityci/editor:ubuntu-6000.3.29f1-windows-mono-4.0.0
+          manualExit: true
+
+      - name: Verify build output exists
+        run: |
+          echo "--- build/StandaloneWindows64 ---"
+          ls -la VEIL-Unity/build/StandaloneWindows64
+          test -f VEIL-Unity/build/StandaloneWindows64/VEIL.exe \
+            || (echo "ERROR: VEIL.exe was not produced" && exit 1)
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VEIL-Windows-Build
+          path: VEIL-Unity/build/StandaloneWindows64
+          retention-days: 14

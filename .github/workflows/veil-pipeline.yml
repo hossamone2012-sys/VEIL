@@ -1,0 +1,47 @@
+name: VEIL Pipeline — Tests then Windows then Android
+
+# Single entry point for the whole build pipeline. Guarantees:
+#   - Same commit everywhere: `uses: ./.github/workflows/...` resolves each
+#     stage from this commit, so tests and builds always run identical code.
+#   - No stage can be skipped: the stage files have ONLY workflow_call
+#     triggers and every stage has a `needs` dependency on its predecessor.
+#   - No workflow_run: the pwn-request surface is eliminated entirely.
+#   - Least privilege: contents: read everywhere; only the test job gets
+#     checks: write (to publish test-result annotations).
+#   - Secrets are only reachable from pushes to this repository's own
+#     branches (no pull_request trigger, so fork PRs can never touch them).
+
+on:
+  push:
+    branches:
+      - main
+      - 'vibe/**'
+    paths:
+      - 'VEIL-Unity/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: veil-pipeline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Stage 1 — EditMode Tests
+    uses: ./.github/workflows/veil-tests.yml
+    secrets: inherit
+
+  build-windows:
+    name: Stage 2 — Windows Build
+    needs: tests
+    uses: ./.github/workflows/veil-windows.yml
+    secrets: inherit
+
+  build-android:
+    name: Stage 3 — Android Build
+    needs: build-windows
+    uses: ./.github/workflows/veil-android.yml
+    secrets: inherit
