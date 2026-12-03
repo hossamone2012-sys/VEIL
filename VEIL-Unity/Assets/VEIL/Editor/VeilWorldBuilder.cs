@@ -628,79 +628,17 @@ namespace VEIL.EditorTools
             dataType.GetProperty("renderPostProcessing")?.SetValue(data, true);
         }
 
-        private static void SetVolumeFloat(object settings, string property, float value)
-        {
-            var prop = settings.GetType().GetProperty(property);
-            if (prop == null) return;
-            var param = System.Activator.CreateInstance(prop.PropertyType);
-            prop.PropertyType.GetProperty("value")?.SetValue(param, value);
-            var state = prop.PropertyType.GetField("overrideState");
-            if (state != null) state.SetValue(param, true);
-            else prop.PropertyType.GetProperty("overrideState")?.SetValue(param, true);
-            prop.SetValue(settings, param);
-        }
-
-        private static void AddPostFxComponent(object profile, System.Type effectType, System.Action<object> configure)
-        {
-            var component = System.Activator.CreateInstance(effectType);
-            component.GetType().GetProperty("active")?.SetValue(component, true);
-            component.GetType().GetProperty("name")?.SetValue(component, effectType.Name);
-            component.GetType().GetField("name")?.SetValue(component, effectType.Name);
-            configure?.Invoke(component);
-            if (profile.GetType().GetField("components")?.GetValue(profile) is System.Collections.IList list)
-                list.Add(component);
-        }
 
         private static void BuildPostFx(RegionSpec spec)
         {
-            var volumeType = System.Type.GetType(
-                "UnityEngine.Rendering.Volume, Unity.RenderPipelines.Core.Runtime");
-            var profileType = System.Type.GetType(
-                "UnityEngine.Rendering.VolumeProfile, Unity.RenderPipelines.Core.Runtime");
-            var bloomType = System.Type.GetType(
-                "UnityEngine.Rendering.Universal.Bloom, Unity.RenderPipelines.Universal.Runtime");
-            if (volumeType == null || profileType == null || bloomType == null)
-            {
-                Debug.LogWarning("VEIL: URP post-processing types not found — scene built without post FX.");
-                return;
-            }
+            var profile = VeilPostFxBuilder.EnsureProfile(spec.key);
 
-            var profile = ScriptableObject.CreateInstance(profileType);
-            AddPostFxComponent(profile, bloomType, p =>
-            {
-                SetVolumeFloat(p, "intensity", 0.55f);
-                SetVolumeFloat(p, "threshold", 0.9f);
-                SetVolumeFloat(p, "scatter", 0.6f);
-                SetVolumeFloat(p, "clamp", 6f);
-            });
-
-            var vignetteType = System.Type.GetType(
-                "UnityEngine.Rendering.Universal.Vignette, Unity.RenderPipelines.Universal.Runtime");
-            if (vignetteType != null)
-                AddPostFxComponent(profile, vignetteType, p =>
-                {
-                    SetVolumeFloat(p, "intensity", 0.32f);
-                    SetVolumeFloat(p, "smoothness", 0.5f);
-                });
-
-            var colorType = System.Type.GetType(
-                "UnityEngine.Rendering.Universal.ColorAdjustments, Unity.RenderPipelines.Universal.Runtime");
-            if (colorType != null)
-                AddPostFxComponent(profile, colorType, p =>
-                {
-                    SetVolumeFloat(p, "postExposure", 0.1f);
-                    SetVolumeFloat(p, "contrast", 12f);
-                    SetVolumeFloat(p, "saturation", -5f);
-                });
-
-            const string dir = "Assets/VEIL/Materials";
-            if (!System.IO.Directory.Exists(dir)) System.IO.Directory.CreateDirectory(dir);
-            AssetDatabase.CreateAsset(profile, $"{dir}/PostFx_{spec.key}.asset");
-
-            var go = new GameObject("GlobalPostFx", volumeType);
-            var volumeComponent = go.GetComponent(volumeType);
-            volumeType.GetProperty("isGlobal")?.SetValue(volumeComponent, true);
-            volumeType.GetProperty("sharedProfile")?.SetValue(volumeComponent, profile);
+            var go = new GameObject("GlobalPostFx", typeof(UnityEngine.Rendering.Volume));
+            var volumeComponent = go.GetComponent<UnityEngine.Rendering.Volume>();
+            volumeComponent.isGlobal = true;
+            volumeComponent.weight = 1f;
+            volumeComponent.blendDistance = 0f;
+            volumeComponent.sharedProfile = profile;
         }
 
         /// <summary>

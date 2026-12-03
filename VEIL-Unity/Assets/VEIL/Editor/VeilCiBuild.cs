@@ -97,6 +97,20 @@ namespace VEIL.EditorTools
             BuildPlayer(BuildTarget.StandaloneLinux64, "StandaloneLinux64", "VEIL.x86_64");
         }
 
+        /// <summary>
+        /// Standalone repair pass: re-authors the seven chapter profiles and
+        /// rewires every built scene's GlobalPostFx volume + camera post FX
+        /// without regenerating the campaign. Run after pulling scenes that
+        /// predate the PostFX builder.
+        /// </summary>
+        public static void RepairPostFx()
+        {
+            VeilPostFxBuilder.EnsureAllProfiles();
+            VeilPostFxBuilder.RepairSceneWiring();
+            Debug.Log("VEIL CI: PostFX profiles and scene wiring repaired.");
+            EditorApplication.Exit(0);
+        }
+
         private static void BuildPlayer(BuildTarget target, string folder, string fileName)
         {
             RequireUrpDefine(NamedBuildTarget.Standalone);

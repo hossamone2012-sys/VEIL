@@ -729,7 +729,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 864083241, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 100084785}
@@ -1307,7 +1307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 430605593, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 190330275}
@@ -1702,7 +1702,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 430605593, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 226551587}
@@ -1860,7 +1860,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 864083241, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 231590623}
@@ -2097,7 +2097,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 864083241, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 262549782}
@@ -2888,7 +2888,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 430605593, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 323583005}
@@ -3534,7 +3534,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 864083241, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 346821707}
@@ -4060,7 +4060,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 430605593, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 397975142}
@@ -4422,7 +4422,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: -1574210124, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 445564545}
@@ -4854,7 +4854,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: -1574210124, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 486289792}
@@ -4997,7 +4997,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: -1574210124, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 490595963}
@@ -5155,7 +5155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: -1574210124, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 538454925}
@@ -6091,7 +6091,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 44
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -6170,7 +6170,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 56
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -6790,7 +6790,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 430605593, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 765071725}
@@ -7044,7 +7044,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: -1574210124, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 787566670}
@@ -7610,7 +7610,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 430605593, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 893953206}
@@ -7984,7 +7984,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 864083241, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 971741048}
@@ -8336,7 +8336,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 430605593, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 994534777}
@@ -8945,7 +8945,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: -1574210124, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 1043667047}
@@ -10790,7 +10790,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 864083241, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 1367977797}
@@ -11170,7 +11170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 430605593, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 1403593088}
@@ -12096,7 +12096,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 864083241, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 1533857413}
@@ -12254,7 +12254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: -1574210124, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 1535145030}
@@ -12427,7 +12427,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 430605593, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 1560757593}
@@ -13144,7 +13144,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: -1574210124, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 1744059465}
@@ -13634,7 +13634,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 864083241, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 1772533723}
@@ -13883,7 +13883,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 864083241, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 1831037079}
@@ -14118,7 +14118,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 0}
+  sharedProfile: {fileID: 11400000, guid: 55bc164c4edb7cba4b3ef177092e53ac, type: 2}
 --- !u!4 &1854046419
 Transform:
   m_ObjectHideFlags: 0
@@ -14592,7 +14592,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 430605593, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 1886172862}
@@ -14750,7 +14750,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 430605593, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 1890701192}
@@ -15427,7 +15427,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 864083241, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 2042073468}
@@ -16217,7 +16217,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 864083241, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 2112913604}
@@ -16558,7 +16558,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Light2D.Runtime::Light2D.LightObstacleSprite
   Color: {r: 1, g: 1, b: 1, a: 0.95}
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 864083241, guid: 78196dde83e5f53bb8d8af690d3dc8be, type: 3}
   SortingOrder: 0
   Material: {fileID: 2100000, guid: 0a8c132f813f5514b9f5b48ff3956482, type: 2}
   GameSpriteRenderer: {fileID: 2142999050}
