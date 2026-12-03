@@ -111,6 +111,19 @@ namespace VEIL.EditorTools
             EditorApplication.Exit(0);
         }
 
+        /// <summary>
+        /// Re-imports all sprite sheets with the current quality settings
+        /// (slice grids, PPU, per-directory compression formats) without
+        /// rebuilding prefabs or scenes.
+        /// </summary>
+        public static void RefreshArtQuality()
+        {
+            VeilAssetPipeline.ImportSprites();
+            AssetDatabase.SaveAssets();
+            Debug.Log("VEIL CI: art quality refresh complete.");
+            EditorApplication.Exit(0);
+        }
+
         private static void BuildPlayer(BuildTarget target, string folder, string fileName)
         {
             RequireUrpDefine(NamedBuildTarget.Standalone);

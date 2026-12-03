@@ -62,7 +62,7 @@ namespace VEIL.EditorTools
                 {
                     string path = $"{ArtRoot}/Characters/{c}_{state}.png";
                     if (!File.Exists(path)) continue;
-                    SliceGrid(path, 256, 288, 200);
+                    SliceGrid(path, 256, 288, 200, TextureImporterFormat.ASTC_4x4);
                     count++;
                 }
             }
@@ -71,13 +71,13 @@ namespace VEIL.EditorTools
             {
                 string path = $"{ArtRoot}/Enemies/{kv.Key}.png";
                 if (!File.Exists(path)) continue;
-                SliceGrid(path, kv.Value * 4, CellHeight(kv.Key) * 4, 200);
+                SliceGrid(path, kv.Value * 4, CellHeight(kv.Key) * 4, 200, TextureImporterFormat.ASTC_4x4);
                 count++;
             }
 
             foreach (var path in Directory.GetFiles($"{ArtRoot}/Enemies", "boss_*.png"))
             {
-                SliceGrid(path, 512, 512, 200);
+                SliceGrid(path, 512, 512, 200, TextureImporterFormat.ASTC_4x4);
                 count++;
             }
 
@@ -191,7 +191,8 @@ namespace VEIL.EditorTools
             }
         }
 
-        private static void SliceGrid(string path, int cellW, int cellH, int ppu)
+        private static void SliceGrid(string path, int cellW, int cellH, int ppu,
+            TextureImporterFormat fmt = TextureImporterFormat.ASTC_6x6)
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             if (importer == null) return;
@@ -217,7 +218,7 @@ namespace VEIL.EditorTools
                 name = "Android",
                 overridden = true,
                 maxTextureSize = 2048,
-                format = TextureImporterFormat.ASTC_6x6,
+                format = fmt,
                 textureCompression = TextureImporterCompression.Compressed,
             });
 
