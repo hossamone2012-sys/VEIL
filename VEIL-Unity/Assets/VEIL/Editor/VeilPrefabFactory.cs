@@ -198,6 +198,28 @@ namespace VEIL.EditorTools
             return Save(go, "EchoShard");
         }
 
+        private static Material LoadOrCreateMaterial(string materialName, string shaderName,
+            System.Action<Material> configure = null)
+        {
+            const string dir = "Assets/VEIL/Materials";
+            if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+            var path = $"{dir}/{materialName}.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                var shader = Shader.Find(shaderName);
+                if (shader == null)
+                {
+                    Debug.LogWarning($"VEIL: shader '{shaderName}' not found — '{materialName}' keeps default material.");
+                    return null;
+                }
+                material = new Material(shader);
+                configure?.Invoke(material);
+                AssetDatabase.CreateAsset(material, path);
+            }
+            return material;
+        }
+
         private static int BuildStone()
         {
             var go = new GameObject("MemoryStone", typeof(BoxCollider2D), typeof(Gameplay.MemoryStone),
@@ -206,6 +228,9 @@ namespace VEIL.EditorTools
             go.GetComponent<BoxCollider2D>().isTrigger = true;
             go.GetComponent<SpriteRenderer>().sprite =
                 VeilAssetPipeline.LoadSprite("Assets/VEIL/Art/Environments/prop_memory_stone.png");
+            var shimmer = LoadOrCreateMaterial("MemoryShimmer", "VEIL/MemoryShimmer", m =>
+                m.SetColor("_EchoColor", new Color(0.25f, 0.9f, 0.85f, 1f)));
+            if (shimmer != null) go.GetComponent<SpriteRenderer>().sharedMaterial = shimmer;
             return Save(go, "MemoryStone");
         }
 
@@ -258,6 +283,8 @@ namespace VEIL.EditorTools
         {
             var go = new GameObject("WaterStrip", typeof(SpriteRenderer), typeof(World.WaterStrip));
             go.GetComponent<SpriteRenderer>().sortingOrder = 4;
+            var waterMaterial = LoadOrCreateMaterial("Water_Default", "VEIL/WaterSurface");
+            if (waterMaterial != null) go.GetComponent<SpriteRenderer>().sharedMaterial = waterMaterial;
             var strip = go.GetComponent<World.WaterStrip>();
             var so = new SerializedObject(strip);
             var frames = so.FindProperty("frames");

@@ -278,6 +278,9 @@ namespace VEIL.EditorTools
             renderer.sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
             renderer.color = spec.fog;
             renderer.sortingOrder = -3;
+            var fogMaterial = LoadOrCreateMaterial($"Fog_{spec.key}", "VEIL/FogDrift",
+                m => m.SetColor("_FogColor", spec.fog));
+            if (fogMaterial != null) renderer.sharedMaterial = fogMaterial;
             go.transform.position = new Vector3(spec.length * 0.5f, 4f, 12f);
             go.transform.localScale = new Vector3(spec.length + 60f, 40f, 1f);
         }
@@ -401,6 +404,28 @@ namespace VEIL.EditorTools
             renderer.sortingOrder = 0;
         }
 
+        private static Material LoadOrCreateMaterial(string materialName, string shaderName,
+            System.Action<Material> configure = null)
+        {
+            const string dir = "Assets/VEIL/Materials";
+            if (!System.IO.Directory.Exists(dir)) System.IO.Directory.CreateDirectory(dir);
+            var path = $"{dir}/{materialName}.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                var shader = Shader.Find(shaderName);
+                if (shader == null)
+                {
+                    Debug.LogWarning($"VEIL: shader '{shaderName}' not found — '{materialName}' keeps default material.");
+                    return null;
+                }
+                material = new Material(shader);
+                configure?.Invoke(material);
+                AssetDatabase.CreateAsset(material, path);
+            }
+            return material;
+        }
+
         private static void CreateWater(RegionSpec spec, Vector3 position, float width)
         {
             var go = new GameObject("Water", typeof(SpriteRenderer), typeof(World.WaterStrip));
@@ -409,6 +434,15 @@ namespace VEIL.EditorTools
             renderer.drawMode = SpriteDrawMode.Tiled;
             renderer.size = new Vector2(width, 1f);
             renderer.sortingOrder = 4;
+            var waterMaterial = LoadOrCreateMaterial($"Water_{spec.key}", "VEIL/WaterSurface", m =>
+            {
+                var shallow = Color.Lerp(spec.lightColor, new Color(0.5f, 0.9f, 0.9f, 0.75f), 0.55f);
+                shallow.a = 0.75f;
+                var deep = new Color(spec.tint.r * 0.4f, spec.tint.g * 0.5f, spec.tint.b * 0.7f, 0.95f);
+                m.SetColor("_ShallowColor", shallow);
+                m.SetColor("_DeepColor", deep);
+            });
+            if (waterMaterial != null) renderer.sharedMaterial = waterMaterial;
             var strip = go.GetComponent<World.WaterStrip>();
             var so = new SerializedObject(strip);
             var frames = so.FindProperty("frames");
@@ -461,6 +495,21 @@ namespace VEIL.EditorTools
                 var range = pso.FindProperty("m_ShapeLightParamRadius");
                 if (range != null) range.floatValue = 5f + (float)rng.NextDouble() * 3f;
                 pso.ApplyModifiedPropertiesWithoutUndo();
+
+                var shaftGo = new GameObject($"LightShaft_{i}", typeof(SpriteRenderer));
+                shaftGo.transform.position = new Vector3(pointGo.transform.position.x,
+                    pointGo.transform.position.y - 2.5f, 2f);
+                shaftGo.transform.localScale = new Vector3(2.2f, 6f, 1f);
+                var shaftRenderer = shaftGo.GetComponent<SpriteRenderer>();
+                shaftRenderer.sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+                shaftRenderer.color = new Color(1f, 1f, 1f, 0.5f);
+                shaftRenderer.sortingOrder = 2;
+                var shaftMaterial = LoadOrCreateMaterial("LightShaft", "VEIL/LightShaft", m =>
+                {
+                    m.SetColor("_ShaftColor",
+                        Color.Lerp(new Color(1f, 0.78f, 0.42f, 0.35f), spec.lightColor, 0.35f));
+                });
+                if (shaftMaterial != null) shaftRenderer.sharedMaterial = shaftMaterial;
             }
         }
 
