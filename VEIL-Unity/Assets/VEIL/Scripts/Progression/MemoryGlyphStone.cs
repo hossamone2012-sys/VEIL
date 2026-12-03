@@ -37,7 +37,7 @@ namespace VEIL.Progression
 
             bool solved = puzzle.SubmitGlyph(glyphIndex);
             Audio.VeilAudioManager.Play(solved ? "collect" : "dialogue", transform.position);
-            VfxPool.Play("vfx_echo", transform.position, new Color(0.55f, 0.9f, 1f), 0.7f, 6, 12f);
+            Gameplay.VfxPool.Play("vfx_echo", transform.position, new Color(0.55f, 0.9f, 1f), 0.7f, 6, 12f);
         }
 
         private SequencePuzzle FindActivePuzzle()

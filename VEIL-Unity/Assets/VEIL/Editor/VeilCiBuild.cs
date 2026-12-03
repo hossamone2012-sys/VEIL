@@ -62,7 +62,34 @@ namespace VEIL.EditorTools
 
         public static void BuildAndroid()
         {
+            ConfigureAndroidToolchain();
             BuildPlayer(BuildTarget.Android, "Android", "VEIL.apk");
+        }
+
+        /// <summary>
+        /// Points the editor at JDK/SDK/NDK via reflection so the build works both
+        /// on machines where Unity Hub manages the toolchain and in sandbox/CI
+        /// environments where the paths are provisioned externally.
+        /// </summary>
+        private static void ConfigureAndroidToolchain()
+        {
+            var settingsType = System.Type.GetType(
+                "UnityEditor.Android.AndroidExternalToolsSettings, UnityEditor.Android.Extensions");
+            if (settingsType == null)
+            {
+                Debug.LogWarning("VEIL CI: Android module not present; skipping toolchain configuration.");
+                return;
+            }
+            var instance = settingsType.GetProperty("instance")?.GetValue(null);
+            void TrySet(string prop, string path)
+            {
+                if (string.IsNullOrEmpty(path) || !System.IO.Directory.Exists(path)) return;
+                settingsType.GetProperty(prop)?.SetValue(instance, path);
+                Debug.Log($"VEIL CI: Android {prop} = {path}");
+            }
+            TrySet("jdkRootPath", System.Environment.GetEnvironmentVariable("VEIL_JAVA_HOME"));
+            TrySet("sdkRootPath", System.Environment.GetEnvironmentVariable("VEIL_ANDROID_SDK"));
+            TrySet("ndkRootPath", System.Environment.GetEnvironmentVariable("VEIL_ANDROID_NDK"));
         }
 
         public static void BuildStandaloneLinux64()
@@ -74,7 +101,10 @@ namespace VEIL.EditorTools
         {
             RequireUrpDefine(NamedBuildTarget.Standalone);
             if (target == BuildTarget.Android)
+            {
                 RequireUrpDefine(NamedBuildTarget.Android);
+                ConfigureAndroidPlayerSettings();
+            }
 
             var projectRoot = Directory.GetParent(Application.dataPath).FullName;
             var scenes = EditorBuildSettings.scenes
@@ -104,6 +134,18 @@ namespace VEIL.EditorTools
                 ? $"VEIL CI: build succeeded ({report.summary.totalSize} bytes) -> {outputPath}"
                 : $"VEIL CI: build failed ({report.summary.result}, {report.summary.totalErrors} errors)");
             EditorApplication.Exit(succeeded ? 0 : 1);
+        }
+
+        /// <summary>
+        /// Play Store requires 64-bit: force IL2CPP + ARM64 and log the resolved
+        /// configuration so CI logs prove which backend/architecture shipped.
+        /// </summary>
+        private static void ConfigureAndroidPlayerSettings()
+        {
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+            Debug.Log($"VEIL CI: Android backend={PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android)} " +
+                      $"architectures={PlayerSettings.Android.targetArchitectures}");
         }
 
         private static void EnableUrpDefineForAllTargets()

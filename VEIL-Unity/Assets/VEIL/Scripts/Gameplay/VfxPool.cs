@@ -130,7 +130,7 @@ namespace VEIL.Gameplay
             if (_root != null) return;
             _cap = CapForQuality();
             _root = new GameObject("VfxPool").transform;
-            Object.DontDestroyOnLoad(_root.gameObject);
+            if (Application.isPlaying) Object.DontDestroyOnLoad(_root.gameObject);
         }
 
         private static Sprite[] LoadSheet(string id)

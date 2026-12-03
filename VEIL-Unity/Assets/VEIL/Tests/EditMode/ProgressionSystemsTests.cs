@@ -111,6 +111,7 @@ namespace VEIL.Tests
         {
             VeilQuestLog.Activate("main_ch2");
             VeilQuestLog.Activate("opt_shardbearer");
+            VeilQuestLog.Activate("main_prologue");
             VeilQuestLog.Complete("main_prologue");
 
             VeilQuestLog.LoadFrom(VeilQuestLog.ActiveIds(), VeilQuestLog.DoneIds());

@@ -37,7 +37,7 @@ namespace VEIL.Core
                 return;
             }
             _instance = this;
-            DontDestroyOnLoad(gameObject);
+            if (Application.isPlaying) DontDestroyOnLoad(gameObject);
             VeilSettings.Apply();
 
             State = new GameStateMachine();

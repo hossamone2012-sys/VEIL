@@ -89,6 +89,9 @@ namespace VEIL.Progression
         [SerializeField] private int sequenceLength = 4;
         [SerializeField] private int seed;
         [SerializeField] private Gameplay.SealedGate linkedGate;
+
+        /// <summary>Gate opened on solve (read by editor validation and tests).</summary>
+        public Gameplay.SealedGate LinkedGate => linkedGate;
         [SerializeField] private float inputWindow = 6f;
         [SerializeField] private float glyphPulseDuration = 0.45f;
 
@@ -177,7 +180,7 @@ namespace VEIL.Progression
             IsSolved = true;
             SolvedIds.Add(puzzleId);
             Audio.VeilAudioManager.Play("secret", transform.position);
-            VfxPool.Play("vfx_shard", transform.position, new Color(0.6f, 0.85f, 1f), 1.4f, 7, 12f);
+            Gameplay.VfxPool.Play("vfx_shard", transform.position, new Color(0.6f, 0.85f, 1f), 1.4f, 7, 12f);
             if (linkedGate != null) linkedGate.OpenNow();
             Core.VeilJournal.Record("puzzle_" + puzzleId, "A memory of the Veil reconstructed itself. " +
                 "The seal answered the remembered pattern.");
@@ -186,7 +189,7 @@ namespace VEIL.Progression
 
         private void OnFailedAttempt()
         {
-            VfxPool.Play("vfx_echo", transform.position, new Color(0.6f, 0.3f, 0.9f), 0.8f, 5, 6f);
+            Gameplay.VfxPool.Play("vfx_echo", transform.position, new Color(0.6f, 0.3f, 0.9f), 0.8f, 5, 6f);
         }
 
         /// <summary>Restores solved state from a save file.</summary>
