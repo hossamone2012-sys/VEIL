@@ -62,7 +62,7 @@ namespace VEIL.EditorTools
                 {
                     string path = $"{ArtRoot}/Characters/{c}_{state}.png";
                     if (!File.Exists(path)) continue;
-                    SliceGrid(path, 64, 72, 50);
+                    SliceGrid(path, 256, 288, 200);
                     count++;
                 }
             }
@@ -71,19 +71,19 @@ namespace VEIL.EditorTools
             {
                 string path = $"{ArtRoot}/Enemies/{kv.Key}.png";
                 if (!File.Exists(path)) continue;
-                SliceGrid(path, kv.Value, CellHeight(kv.Key), 50);
+                SliceGrid(path, kv.Value * 4, CellHeight(kv.Key) * 4, 200);
                 count++;
             }
 
             foreach (var path in Directory.GetFiles($"{ArtRoot}/Enemies", "boss_*.png"))
             {
-                SliceGrid(path, 128, 128, 50);
+                SliceGrid(path, 512, 512, 200);
                 count++;
             }
 
             foreach (var path in Directory.GetFiles($"{ArtRoot}/Environments", "tiles_*.png"))
             {
-                SliceGrid(path, 16, 16, 16);
+                SliceGrid(path, 64, 64, 64);
                 count++;
             }
 

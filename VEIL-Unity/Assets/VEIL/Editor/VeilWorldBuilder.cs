@@ -255,13 +255,14 @@ namespace VEIL.EditorTools
 
         private static void BuildParallax(RegionSpec spec)
         {
-            string[] layers = { "ultra", "sky", "far", "mid", "near" };
-            float[] z = { 34f, 30f, 24f, 19f, 15f };
-            float[] factors = { 0.008f, 0.02f, 0.12f, 0.3f, 0.55f };
+            string[] layers = { "ultra", "sky", "far", "mid", "mid2", "near2", "near" };
+            float[] z = { 34f, 30f, 24f, 21f, 18f, 15f, 12f };
+            float[] factors = { 0.008f, 0.02f, 0.08f, 0.18f, 0.3f, 0.45f, 0.55f };
             Color[] tints =
             {
                 new Color(0.75f, 0.78f, 0.95f), new Color(0.9f, 0.9f, 1f), Color.white,
-                new Color(0.92f, 0.92f, 1f), new Color(0.85f, 0.85f, 0.95f)
+                new Color(0.96f, 0.96f, 1f), new Color(0.94f, 0.94f, 1f),
+                new Color(0.9f, 0.9f, 0.98f), new Color(0.85f, 0.85f, 0.95f)
             };
             for (int i = 0; i < layers.Length; i++)
             {
@@ -296,7 +297,9 @@ namespace VEIL.EditorTools
         {
             var go = new GameObject("Fog", typeof(SpriteRenderer));
             var renderer = go.GetComponent<SpriteRenderer>();
-            renderer.sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+            renderer.sprite = VeilAssetPipeline.LoadSprite($"{ArtEnv}/bg_{spec.key}_fog.png");
+            if (renderer.sprite == null)
+                renderer.sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
             renderer.color = spec.fog;
             renderer.sortingOrder = -3;
             var fogMaterial = LoadOrCreateMaterial($"Fog_{spec.key}", "VEIL/FogDrift",
