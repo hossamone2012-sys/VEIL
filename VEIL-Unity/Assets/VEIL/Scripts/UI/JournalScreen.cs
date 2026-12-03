@@ -110,6 +110,30 @@ namespace VEIL.UI
                 }
 
             sb.AppendLine();
+            sb.AppendLine("QUESTS");
+            sb.AppendLine();
+            var quests = Progression.VeilQuestLog.ActiveQuests;
+            var doneQuests = Progression.VeilQuestLog.CompletedQuests;
+            if (quests.Count == 0 && doneQuests.Count == 0)
+                sb.AppendLine("(the path ahead is unspoken)");
+            else
+            {
+                foreach (var id in quests)
+                {
+                    var def = Progression.VeilQuestLog.Get(id);
+                    if (def == null) continue;
+                    sb.AppendLine($"\u25b8 {def.Title}" + (def.IsMain ? "" : " (optional)"));
+                    sb.AppendLine("   " + def.Description);
+                }
+                foreach (var id in doneQuests)
+                {
+                    var def = Progression.VeilQuestLog.Get(id);
+                    if (def == null) continue;
+                    sb.AppendLine($"\u2713 {def.Title} \u2014 completed");
+                }
+            }
+
+            sb.AppendLine();
             sb.AppendLine("DISCOVERED REGIONS");
             sb.AppendLine();
             sb.AppendLine(Core.GameManager.DiscoveredRegions.Count == 0

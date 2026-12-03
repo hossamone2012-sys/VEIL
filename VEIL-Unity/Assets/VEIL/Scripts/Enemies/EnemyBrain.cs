@@ -55,6 +55,7 @@ namespace VEIL.Enemies
             HealthComponent.Damaged += OnHurt;
             HealthComponent.Died += OnDead;
             StateEntered += OnStateAudio;
+            ApplyNgPlusScaling();
             if (edgeProbe == null)
             {
                 var go = new GameObject("EdgeProbe");
@@ -62,6 +63,17 @@ namespace VEIL.Enemies
                 go.transform.localPosition = new Vector3(0.6f, -0.6f, 0f);
                 edgeProbe = go.transform;
             }
+        }
+
+        /// <summary>NG+ tuning: faster patrols/chases and tougher health pools.</summary>
+        private void ApplyNgPlusScaling()
+        {
+            float m = Progression.NewGamePlus.EnemyStatMultiplier;
+            if (m <= 1f) return;
+            patrolSpeed *= m;
+            chaseSpeed *= m;
+            if (HealthComponent != null)
+                HealthComponent.SetMaxHealth(Mathf.CeilToInt(HealthComponent.MaxHealth * m));
         }
 
         protected virtual void OnDestroy()

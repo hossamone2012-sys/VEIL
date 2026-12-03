@@ -170,6 +170,8 @@ namespace VEIL.EditorTools
 
             var newGame = CreateButton(canvasGo.transform, "NEW GAME", new Vector2(0, 80));
             var continueBtn = CreateButton(canvasGo.transform, "CONTINUE", new Vector2(0, 30));
+            var ngPlus = CreateButton(canvasGo.transform, "NEW GAME+", new Vector2(330, 30));
+            ngPlus.GetComponent<RectTransform>().sizeDelta = new Vector2(280, 44);
             var character = CreateButton(canvasGo.transform, "CHARACTER: HOSS - LIGHT-BEARER", new Vector2(330, 80));
             character.GetComponent<RectTransform>().sizeDelta = new Vector2(580, 44);
             character.gameObject.AddComponent<UI.CharacterSelectButton>();
@@ -182,6 +184,7 @@ namespace VEIL.EditorTools
             SetPrivateField(titleScreen, "newGameButton", newGame);
             SetPrivateField(titleScreen, "continueButton", continueBtn);
             SetPrivateField(titleScreen, "continueLabel", continueBtn.GetComponentInChildren<Text>());
+            SetPrivateField(titleScreen, "ngPlusButton", ngPlus);
             SetPrivateField(titleScreen, "hostButton", host);
             SetPrivateField(titleScreen, "joinButton", join);
             SetPrivateField(titleScreen, "languageButton", language);
@@ -741,6 +744,82 @@ namespace VEIL.EditorTools
             }
             if (shardPrefab != null) Place(shardPrefab, new Vector3(alcoveX + 3f, 1.4f, 0f));
             if (stonePrefab != null) Place(stonePrefab, new Vector3(alcoveX + 5.5f, 0.4f, 0f));
+
+            if (spec.sceneName == "Ch2_CityThatForgot" || spec.sceneName == "Ch4_MemorySea")
+                BuildMemoryPuzzle(spec, alcoveX, rng);
+        }
+
+        /// <summary>
+        /// Memory-reconstruction chamber (Chapter II and IV): the Veil shows a
+        /// glyph sequence when the player enters; the glyph stones around the
+        /// chamber must be touched in the remembered order. Solving opens the
+        /// sealed gate guarding a bonus shard.
+        /// </summary>
+        private static void BuildMemoryPuzzle(RegionSpec spec, float alcoveX, System.Random rng)
+        {
+            float chamberX = alcoveX - 6f;
+            if (chamberX < 6f) chamberX = 6f;
+
+            var puzzleGo = new GameObject("MemoryPuzzle");
+            puzzleGo.transform.position = new Vector3(chamberX, 0.4f, 0f);
+            var puzzle = puzzleGo.AddComponent<Progression.SequencePuzzle>();
+            var pso = new SerializedObject(puzzle);
+            pso.FindProperty("puzzleId").stringValue = spec.sceneName + "_memory";
+            pso.FindProperty("glyphCount").intValue = 4;
+            pso.FindProperty("sequenceLength").intValue = 4;
+            pso.FindProperty("seed").intValue = spec.sceneName.GetHashCode();
+            pso.ApplyModifiedPropertiesWithoutUndo();
+
+            var gatePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VEIL/Prefabs/SealedGate.prefab");
+            var shardPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VEIL/Prefabs/EchoShard.prefab");
+            Gameplay.SealedGate linkedGate = null;
+            if (gatePrefab != null)
+            {
+                var gate = Place(gatePrefab, new Vector3(chamberX + 4f, 1f, 0f));
+                linkedGate = gate.GetComponent<Gameplay.SealedGate>();
+                var gso = new SerializedObject(linkedGate);
+                gso.FindProperty("shardsRequired").intValue = 0;
+                gso.ApplyModifiedPropertiesWithoutUndo();
+            }
+            if (linkedGate != null)
+            {
+                var pso2 = new SerializedObject(puzzle);
+                pso2.FindProperty("linkedGate").objectReferenceValue = linkedGate;
+                pso2.ApplyModifiedPropertiesWithoutUndo();
+            }
+            if (shardPrefab != null) Place(shardPrefab, new Vector3(chamberX + 6f, 1.4f, 0f));
+
+            var stoneFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            for (int g = 0; g < 4; g++)
+            {
+                float sx = chamberX - 2f + g * 1.6f;
+                var stoneGo = new GameObject($"GlyphStone_{g}", typeof(BoxCollider2D), typeof(SpriteRenderer));
+                stoneGo.transform.position = new Vector3(sx, -1.2f, 0f);
+                var renderer = stoneGo.GetComponent<SpriteRenderer>();
+                var stoneTile = VeilAssetPipeline.LoadSprite($"{ArtEnv}/tiles_{spec.key}.png", 8);
+                if (stoneTile != null) renderer.sprite = stoneTile;
+                renderer.color = new Color(0.55f, 0.85f, 1f, 0.9f);
+                stoneGo.GetComponent<BoxCollider2D>().isTrigger = true;
+                stoneGo.GetComponent<BoxCollider2D>().size = new Vector2(1.2f, 1.8f);
+                var stone = stoneGo.AddComponent<Progression.MemoryGlyphStone>();
+                var sso = new SerializedObject(stone);
+                sso.FindProperty("glyphIndex").intValue = g;
+                sso.ApplyModifiedPropertiesWithoutUndo();
+                if (stoneFont != null)
+                {
+                    var labelGo = new GameObject("GlyphLabel", typeof(TextMesh));
+                    labelGo.transform.SetParent(stoneGo.transform, false);
+                    labelGo.transform.localPosition = new Vector3(0f, 1.4f, 0f);
+                    var tm = labelGo.GetComponent<TextMesh>();
+                    tm.text = new[] { "\u25b3", "\u25cb", "\u25a1", "\u25c7" }[g];
+                    tm.font = stoneFont;
+                    tm.fontSize = 24;
+                    tm.characterSize = 0.35f;
+                    tm.color = new Color(0.7f, 0.95f, 1f, 0.85f);
+                    tm.anchor = TextAnchor.LowerCenter;
+                    labelGo.GetComponent<MeshRenderer>().sortingOrder = 8;
+                }
+            }
         }
 
         private static int CountDialogueLines(string sceneName)

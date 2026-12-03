@@ -11,6 +11,7 @@ namespace VEIL.UI
     {
         [SerializeField] private Button newGameButton;
         [SerializeField] private Button continueButton;
+        [SerializeField] private Button ngPlusButton;
         [SerializeField] private Button hostButton;
         [SerializeField] private Button joinButton;
         [SerializeField] private Button languageButton;
@@ -30,6 +31,14 @@ namespace VEIL.UI
                 if (continueLabel != null)
                     continueLabel.text = gm.Save.HasSave() ? "CONTINUE" : "CONTINUE (EMPTY)";
             }
+            if (ngPlusButton != null)
+            {
+                ngPlusButton.onClick.AddListener(OnNewGamePlus);
+                bool hasProgress = gm.Save.HasSave() || Core.GameManager.DiscoveredRegions.Count > 0;
+                ngPlusButton.interactable = hasProgress;
+                var label = ngPlusButton.GetComponentInChildren<Text>();
+                if (label != null && !hasProgress) label.text = "NEW GAME+ (REQUIRES PROGRESS)";
+            }
             if (hostButton != null) hostButton.onClick.AddListener(OnHost);
             if (joinButton != null) joinButton.onClick.AddListener(OnJoin);
             if (languageButton != null) languageButton.onClick.AddListener(ToggleLanguage);
@@ -37,9 +46,14 @@ namespace VEIL.UI
             WireAudioFeedback();
         }
 
+        private void OnNewGamePlus()
+        {
+            Progression.NewGamePlus.StartNewGamePlus();
+        }
+
         private void WireAudioFeedback()
         {
-            var buttons = new[] { newGameButton, continueButton, hostButton, joinButton, languageButton, quitButton };
+            var buttons = new[] { newGameButton, continueButton, ngPlusButton, hostButton, joinButton, languageButton, quitButton };
             foreach (var button in buttons)
             {
                 if (button == null) continue;

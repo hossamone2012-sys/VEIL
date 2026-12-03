@@ -14,6 +14,10 @@ namespace VEIL.Save
         public string[] unlockedAbilities = Array.Empty<string>();
         public string[] discoveredRooms = Array.Empty<string>();
         public string[] journalRecords = Array.Empty<string>();
+        public bool ngPlus;
+        public string[] puzzlesSolved = Array.Empty<string>();
+        public string[] questsActive = Array.Empty<string>();
+        public string[] questsDone = Array.Empty<string>();
         public long savedAtUnix;
     }
 }

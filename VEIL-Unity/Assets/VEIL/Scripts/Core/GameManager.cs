@@ -47,6 +47,9 @@ namespace VEIL.Core
 
             VEIL.Input.VeilInput.Initialize();
             State.StateChanged += OnStateChanged;
+            Progression.VeilQuestLog.EnsureHooked();
+            Progression.VeilBestiary.Hook();
+            Progression.VeilAchievements.Hook();
         }
 
         private void Start()
@@ -85,13 +88,27 @@ namespace VEIL.Core
         {
             EchoShards = 0;
             BossDefeated = false;
+            NgPlus = false;
             Checkpoint = new Vector2(0f, 0.5f);
             Core.VeilJournal.Clear();
+            Progression.SequencePuzzle.RestoreSolved(null);
+            Progression.VeilQuestLog.ResetForTests();
             RestoreDiscoveredRooms(null);
             Save.Delete();
             State.SetState(GameStateId.Playing);
             SceneFlow.LoadScene(firstScene);
             SetObjective("Reach the shore. Find the light.");
+        }
+
+        public bool NgPlus { get; private set; }
+
+        /// <summary>Restores NG+ carryover after StartNewGame reset the session.</summary>
+        public void CarryOverProgression(int echoShards, string[] journal, string[] discoveredRooms, bool ngPlus)
+        {
+            EchoShards = echoShards;
+            NgPlus = ngPlus;
+            Core.VeilJournal.LoadFrom(journal);
+            RestoreDiscoveredRooms(discoveredRooms);
         }
 
         public void ContinueGame()
@@ -101,8 +118,12 @@ namespace VEIL.Core
             {
                 EchoShards = data.echoShards;
                 BossDefeated = data.bossDefeated;
+                NgPlus = data.ngPlus;
+                if (NgPlus) Progression.NewGamePlus.Restore(Progression.NewGamePlus.DefaultEnemyStatMultiplier);
                 Checkpoint = new Vector2(data.checkpointX, data.checkpointY);
                 Core.VeilJournal.LoadFrom(data.journalRecords);
+                Progression.SequencePuzzle.RestoreSolved(data.puzzlesSolved);
+                Progression.VeilQuestLog.LoadFrom(data.questsActive, data.questsDone);
                 RestoreDiscoveredRooms(data.discoveredRooms);
                 State.SetState(GameStateId.Playing);
                 SceneFlow.LoadScene(data.sceneName);
@@ -125,6 +146,10 @@ namespace VEIL.Core
                 bossDefeated = BossDefeated,
                 journalRecords = Core.VeilJournal.ToSaveArray(),
                 discoveredRooms = new System.Collections.Generic.List<string>(DiscoveredRegions).ToArray(),
+                ngPlus = NgPlus,
+                puzzlesSolved = Progression.SequencePuzzle.ToSaveArray(),
+                questsActive = Progression.VeilQuestLog.ActiveIds(),
+                questsDone = Progression.VeilQuestLog.DoneIds(),
                 savedAtUnix = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
             };
             Save.Save(data);

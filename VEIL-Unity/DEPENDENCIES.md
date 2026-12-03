@@ -136,3 +136,25 @@ Candidates verified through the GitHub API (license field, activity, archive sta
 hit-stop, energy, vulnerability windows, journal, save slots) are native VEIL code
 because every candidate library was either unlicensed, duplicative of an existing
 VEIL system, or 3D-only.
+
+## Phase 2 continuation scan (December 2026 — progression & content expansion)
+
+Candidates verified through the GitHub API and prior source-level inspections.
+Every new system this phase is native VEIL code; no external dependency was
+added because each candidate was either unlicensed, duplicative, or 3D-only.
+
+| Domain | Candidate(s) re-checked | Decision | Reason |
+|---|---|---|---|
+| Memory puzzles | (no maintained MIT 2D puzzle-sequence framework found in scan) | **NATIVE** | `SequencePuzzleCore` (pure, seeded, deterministic) + `SequencePuzzle`/`MemoryGlyphStone` scene layer implementing `IInteractable` — testable without a scene |
+| Quests | Ibralogue, ink (re-checked) | **NATIVE** | `VeilQuestLog` mirrors the authored 8-region campaign; ink/Ibralogue would add a second dialogue/quest stack |
+| Fast travel | metroidvania-studio JSON export (re-checked) | **NATIVE** | extends the authored `VeilRoomGraph` — importing a second topology is forbidden by the no-duplicate-graph rule |
+| New Game+ | (no OSS NG+ framework exists) | **NATIVE** | `NewGamePlus` with defined carryover set + enemy scaling; additive save fields, legacy-save safe |
+| Achievements / Bestiary | Unity Gaming Services (requires account/online) | **NATIVE (offline)** | `VeilAchievements`, `VeilBestiary` persist to JSON in persistentDataPath; no online account |
+| Skeletal 2D animation | Unity 2d-animation samples (re-checked) | **DEFERRED** | VEIL ships frame-based sprite animation; re-authoring both characters as skeletal rigs is future work |
+
+**New external dependencies this phase: 0.** Integrated-library count stands at
+3 MIT packages (simple-audio-solution, simple-coroutines, light2d) + official
+Unity packages listed above.
+
+Related docs: `VEIL_CAMPAIGN_COMPLETION_AUDIT.md` (repo root) — campaign
+progression graph, per-segment status, softlock review, test coverage.

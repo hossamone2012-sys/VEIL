@@ -83,6 +83,20 @@ namespace VEIL.UI
             listLabel.text = sb.ToString();
         }
 
+        private void OnNodeClicked(string roomId)
+        {
+            var check = Progression.VeilFastTravel.Check(roomId);
+            if (check == Progression.FastTravelCheck.Ok && Progression.VeilFastTravel.TryTravel(roomId))
+            {
+                Audio.VeilAudioManager.Play("ui_back");
+                Refresh();
+            }
+            else
+            {
+                Audio.VeilAudioManager.Play("ui_hover");
+            }
+        }
+
         private void RefreshGraph()
         {
             if (listLabel == null) return;
@@ -138,6 +152,14 @@ namespace VEIL.UI
                 nodeRect.anchoredPosition = new Vector2(x, 0f);
                 var nodeImage = nodeGo.GetComponent<Image>();
                 _nodes.Add(nodeImage);
+
+                var button = nodeGo.AddComponent<Button>();
+                button.transition = Selectable.Transition.ColorTint;
+                var colors = button.colors;
+                colors.fadeDuration = 0.1f;
+                button.colors = colors;
+                string roomId = RegionIds[i];
+                button.onClick.AddListener(() => OnNodeClicked(roomId));
 
                 var labelGo = new GameObject($"Label_{RegionIds[i]}", typeof(RectTransform), typeof(Text));
                 var labelRect = labelGo.GetComponent<RectTransform>();
