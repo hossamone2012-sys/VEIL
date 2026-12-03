@@ -27,6 +27,9 @@ namespace VEIL.World
             }
         }
 
+        private void OnEnable() => Core.VeilSettings.SettingsChanged += ApplyVolumes;
+        private void OnDisable() => Core.VeilSettings.SettingsChanged -= ApplyVolumes;
+
         private void Start()
         {
             if (music != null) { _musicSource.clip = music; _musicSource.volume = 0f; _musicSource.Play(); }
@@ -37,8 +40,14 @@ namespace VEIL.World
         {
             if (_fade >= 1f) return;
             _fade = Mathf.MoveTowards(_fade, 1f, Time.deltaTime / Mathf.Max(0.1f, fadeSeconds));
-            if (_musicSource != null) _musicSource.volume = musicVolume * _fade;
-            if (_ambienceSource != null) _ambienceSource.volume = ambienceVolume * _fade;
+            ApplyVolumes();
+        }
+
+        private void ApplyVolumes()
+        {
+            float gain = Core.VeilSettings.MusicVolume;
+            if (_musicSource != null) _musicSource.volume = musicVolume * _fade * gain;
+            if (_ambienceSource != null) _ambienceSource.volume = ambienceVolume * _fade * gain;
         }
     }
 }

@@ -39,5 +39,31 @@
   "boss.telegraph.nightfall_ar": "الليل — ابتعد عن النبضة.",
   "boss.telegraph.starfall_ar": "هطول النجوم — راقب الموجة الثانية.",
   "gameover.text_ar": "ينغلق الحِجاب — يخبو نورك، لكن شظايا الصدى تبقى.",
-  "victory.text_ar": "الخاتمة — الذاكرة الأخيرة. ينكسر الختم ويفيض فجرٌ شاحب إلى العالم الضائع."
+  "victory.text_ar": "الخاتمة — الذاكرة الأخيرة. ينكسر الختم ويفيض فجرٌ شاحب إلى العالم الضائع.",
+
+  "settings.title": "SETTINGS",
+  "settings.master": "MASTER VOLUME",
+  "settings.music": "MUSIC",
+  "settings.sfx": "SOUND EFFECTS",
+  "settings.fullscreen": "FULLSCREEN",
+  "settings.shake": "CAMERA SHAKE",
+  "settings.back": "BACK",
+  "settings.on": "ON",
+  "settings.off": "OFF",
+  "quality.low": "LOW",
+  "quality.medium": "MEDIUM",
+  "quality.high": "HIGH",
+
+  "settings.title_ar": "الإعدادات",
+  "settings.master_ar": "الصوت العام",
+  "settings.music_ar": "الموسيقى",
+  "settings.sfx_ar": "المؤثرات الصوتية",
+  "settings.fullscreen_ar": "ملء الشاشة",
+  "settings.shake_ar": "اهتزاز الكاميرا",
+  "settings.back_ar": "رجوع",
+  "settings.on_ar": "مُفعّل",
+  "settings.off_ar": "مُغلق",
+  "quality.low_ar": "منخفضة",
+  "quality.medium_ar": "متوسطة",
+  "quality.high_ar": "عالية"
 }

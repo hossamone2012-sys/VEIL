@@ -806,8 +806,9 @@ namespace VEIL.EditorTools
             var resume = CreateButton(canvasGo.transform, "RESUME", new Vector2(0, 110));
             var respawn = CreateButton(canvasGo.transform, "BACK TO CHECKPOINT", new Vector2(0, 55));
             var map = CreateButton(canvasGo.transform, "MAP", new Vector2(0, 0));
-            var title = CreateButton(canvasGo.transform, "TITLE SCREEN", new Vector2(0, -55));
-            var quit = CreateButton(canvasGo.transform, "QUIT GAME", new Vector2(0, -110));
+            var settings = CreateButton(canvasGo.transform, "SETTINGS", new Vector2(0, -55));
+            var title = CreateButton(canvasGo.transform, "TITLE SCREEN", new Vector2(0, -110));
+            var quit = CreateButton(canvasGo.transform, "QUIT GAME", new Vector2(0, -165));
 
             var pause = canvasGo.AddComponent<UI.PauseMenu>();
             SetPrivateField(pause, "resumeButton", resume);
@@ -821,6 +822,135 @@ namespace VEIL.EditorTools
                 mapPanel.SetActive(show);
                 if (show) mapScreen.Refresh();
             });
+
+            BuildSettingsPanel(canvasGo.transform, settings);
+        }
+
+        private static void BuildSettingsPanel(Transform canvasParent, Button settingsButton)
+        {
+            var panelGo = new GameObject("SettingsPanel", typeof(Image));
+            panelGo.transform.SetParent(canvasParent, false);
+            panelGo.GetComponent<Image>().color = new Color(0.03f, 0.05f, 0.1f, 0.97f);
+            var panelRect = panelGo.GetComponent<RectTransform>();
+            panelRect.anchorMin = new Vector2(0.5f, 0.5f);
+            panelRect.anchorMax = new Vector2(0.5f, 0.5f);
+            panelRect.anchoredPosition = new Vector2(-640, 0);
+            panelRect.sizeDelta = new Vector2(760, 640);
+
+            var title = CreateLabel(panelGo.transform, "SETTINGS", 34, new Color(0.95f, 0.92f, 0.8f), new Vector2(0, 260),
+                TextAnchor.MiddleCenter, 500);
+
+            string[] rowKeys = { "settings.master", "settings.music", "settings.sfx" };
+            float[] rowY = { 185f, 125f, 65f };
+            var rowLabels = new Text[rowKeys.Length];
+            var master = CreateSlider(panelGo.transform, new Vector2(90, rowY[0]));
+            var music = CreateSlider(panelGo.transform, new Vector2(90, rowY[1]));
+            var sfx = CreateSlider(panelGo.transform, new Vector2(90, rowY[2]));
+            for (int i = 0; i < rowKeys.Length; i++)
+                rowLabels[i] = CreateLabel(panelGo.transform, rowKeys[i], 22, new Color(0.8f, 0.88f, 1f),
+                    new Vector2(-215, rowY[i]), TextAnchor.MiddleRight, 320);
+
+            var qualityBtn = CreateButton(panelGo.transform, "GRAPHICS: HIGH", new Vector2(0, -5));
+            var fullscreenBtn = CreateButton(panelGo.transform, "FULLSCREEN", new Vector2(0, -60));
+            var shakeBtn = CreateButton(panelGo.transform, "CAMERA SHAKE", new Vector2(0, -115));
+            var backBtn = CreateButton(panelGo.transform, "BACK", new Vector2(0, -185));
+
+            var qualityValue = CreateLabel(qualityBtn.transform, "HIGH", 18, new Color(0.55f, 0.85f, 1f),
+                new Vector2(0, 0), TextAnchor.MiddleCenter, 300);
+            var fullscreenValue = CreateLabel(fullscreenBtn.transform, "ON", 18, new Color(0.55f, 0.85f, 1f),
+                new Vector2(150, 0), TextAnchor.MiddleCenter, 100);
+            var shakeValue = CreateLabel(shakeBtn.transform, "ON", 18, new Color(0.55f, 0.85f, 1f),
+                new Vector2(150, 0), TextAnchor.MiddleCenter, 100);
+
+            var panel = panelGo.AddComponent<UI.SettingsPanel>();
+            var so = new SerializedObject(panel);
+            so.FindProperty("titleLabel").objectReferenceValue = title;
+            so.FindProperty("rowLabels").FindPropertyRelative("Array").FindPropertyRelative("size")
+                .intValue = rowLabels.Length;
+            for (int i = 0; i < rowLabels.Length; i++)
+                so.FindProperty("rowLabels").GetArrayElementAtIndex(i).objectReferenceValue = rowLabels[i];
+            so.FindProperty("qualityValue").objectReferenceValue = qualityValue;
+            so.FindProperty("fullscreenValue").objectReferenceValue = fullscreenValue;
+            so.FindProperty("shakeValue").objectReferenceValue = shakeValue;
+            so.FindProperty("masterSlider").objectReferenceValue = master;
+            so.FindProperty("musicSlider").objectReferenceValue = music;
+            so.FindProperty("sfxSlider").objectReferenceValue = sfx;
+            so.FindProperty("qualityButton").objectReferenceValue = qualityBtn;
+            so.FindProperty("fullscreenButton").objectReferenceValue = fullscreenBtn;
+            so.FindProperty("shakeButton").objectReferenceValue = shakeBtn;
+            so.FindProperty("backButton").objectReferenceValue = backBtn;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            panelGo.SetActive(false);
+            settingsButton.onClick.AddListener(() =>
+            {
+                bool show = !panelGo.activeSelf;
+                if (show) panel.Show();
+                else panel.Hide();
+            });
+        }
+
+        private static Slider CreateSlider(Transform parent, Vector2 pos, float width = 380)
+        {
+            var root = new GameObject("Slider", typeof(Slider));
+            root.transform.SetParent(parent, false);
+            var rootRect = (RectTransform)root.transform;
+            rootRect.anchorMin = new Vector2(0.5f, 0.5f);
+            rootRect.anchorMax = new Vector2(0.5f, 0.5f);
+            rootRect.anchoredPosition = pos;
+            rootRect.sizeDelta = new Vector2(width, 30);
+
+            var bg = new GameObject("Background", typeof(Image));
+            bg.transform.SetParent(root.transform, false);
+            bg.GetComponent<Image>().color = new Color(0.05f, 0.09f, 0.16f, 0.95f);
+            var bgRect = (RectTransform)bg.transform;
+            bgRect.anchorMin = new Vector2(0f, 0.35f);
+            bgRect.anchorMax = new Vector2(1f, 0.65f);
+            bgRect.offsetMin = Vector2.zero;
+            bgRect.offsetMax = Vector2.zero;
+
+            var fillArea = new GameObject("Fill Area", typeof(RectTransform));
+            fillArea.transform.SetParent(root.transform, false);
+            var fillAreaRect = (RectTransform)fillArea.transform;
+            fillAreaRect.anchorMin = new Vector2(0f, 0.35f);
+            fillAreaRect.anchorMax = new Vector2(1f, 0.65f);
+            fillAreaRect.offsetMin = new Vector2(4f, 0f);
+            fillAreaRect.offsetMax = new Vector2(-4f, 0f);
+
+            var fill = new GameObject("Fill", typeof(Image));
+            fill.transform.SetParent(fillArea.transform, false);
+            fill.GetComponent<Image>().color = new Color(0.55f, 0.85f, 1f, 0.9f);
+            var fillRect = (RectTransform)fill.transform;
+            fillRect.anchorMin = Vector2.zero;
+            fillRect.anchorMax = new Vector2(0.7f, 1f);
+            fillRect.offsetMin = Vector2.zero;
+            fillRect.offsetMax = Vector2.zero;
+
+            var handleArea = new GameObject("Handle Slide Area", typeof(RectTransform));
+            handleArea.transform.SetParent(root.transform, false);
+            var handleAreaRect = (RectTransform)handleArea.transform;
+            handleAreaRect.anchorMin = new Vector2(0f, 0f);
+            handleAreaRect.anchorMax = new Vector2(1f, 1f);
+            handleAreaRect.offsetMin = new Vector2(10f, 0f);
+            handleAreaRect.offsetMax = new Vector2(-10f, 0f);
+
+            var handle = new GameObject("Handle", typeof(Image));
+            handle.transform.SetParent(handleArea.transform, false);
+            handle.GetComponent<Image>().color = new Color(0.9f, 0.95f, 1f);
+            var handleRect = (RectTransform)handle.transform;
+            handleRect.anchorMin = new Vector2(0.7f, 0f);
+            handleRect.anchorMax = new Vector2(0.7f, 1f);
+            handleRect.sizeDelta = new Vector2(16, 30);
+
+            var slider = root.GetComponent<Slider>();
+            slider.fillRect = fillRect;
+            slider.handleRect = handleRect;
+            slider.targetGraphic = handle.GetComponent<Image>();
+            slider.direction = Slider.Direction.LeftToRight;
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.value = 1f;
+            return slider;
         }
 
         private static void BuildTouchOverlay()

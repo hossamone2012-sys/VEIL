@@ -40,7 +40,7 @@ namespace VEIL.Audio
         public void Play(string id)
         {
             if (_map.TryGetValue(id, out var e) && _source != null)
-                _source.PlayOneShot(e.clip, e.volume);
+                _source.PlayOneShot(e.clip, e.volume * Core.VeilSettings.SfxVolume);
         }
 
         public static void PlayGlobal(string id)

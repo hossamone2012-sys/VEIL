@@ -61,6 +61,7 @@ namespace VEIL.Camera
 
         public void AddShake(float trauma)
         {
+            if (!Core.VeilSettings.CameraShakeEnabled) return;
             _trauma = Mathf.Clamp01(_trauma + trauma);
         }
 
