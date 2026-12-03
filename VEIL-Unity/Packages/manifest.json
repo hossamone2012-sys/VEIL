@@ -14,8 +14,6 @@
     "com.unity.2d.tilemap": "1.0.0",
     "com.unity.ugui": "2.0.0",
     "com.unity.textmeshpro": "5.0.0",
-    "com.unity.localization": "1.5.14",
-    "com.unity.addressables": "5.0.0",
     "com.unity.netcode.gameobjects": "2.14.0",
     "com.unity.transport": "2.7.5",
     "com.unity.collections": "2.7.1",
