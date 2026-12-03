@@ -1,0 +1,17 @@
+{
+    "name": "Veil.Editor",
+    "rootNamespace": "VEIL.EditorTools",
+    "references": [
+        "Veil.Runtime",
+        "Veil.Multiplayer"
+    ],
+    "includePlatforms": [ "Editor" ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

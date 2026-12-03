@@ -1,0 +1,46 @@
+using UnityEngine;
+
+namespace VEIL.Gameplay
+{
+    /// <summary>Sealed gate: opens when the required number of Echo Shards is held.</summary>
+    public class SealedGate : MonoBehaviour
+    {
+        [SerializeField] private int shardsRequired = 3;
+        [SerializeField] private float openHeight = 4f;
+        [SerializeField] private float openSpeed = 1.5f;
+        [SerializeField] private Collider2D blocker;
+
+        private bool _opening;
+        private float _closedY;
+
+        private void Awake()
+        {
+            if (blocker == null) blocker = GetComponent<Collider2D>();
+            _closedY = transform.position.y;
+        }
+
+        private void Update()
+        {
+            if (_opening)
+            {
+                var p = transform.position;
+                p.y = Mathf.MoveTowards(p.y, _closedY + openHeight, openSpeed * Time.deltaTime);
+                transform.position = p;
+                if (Mathf.Approximately(p.y, _closedY + openHeight)) enabled = false;
+            }
+        }
+
+        private void OnTriggerStay2D(Collider2D other)
+        {
+            if (_opening) return;
+            var player = other.GetComponentInParent<Player.VeilPlayer>();
+            if (player == null) return;
+            var gm = Core.GameManager.Instance;
+            if (gm != null && gm.EchoShards >= shardsRequired)
+            {
+                _opening = true;
+                if (blocker != null) blocker.enabled = false;
+            }
+        }
+    }
+}

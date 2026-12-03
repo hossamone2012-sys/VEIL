@@ -1,0 +1,56 @@
+{
+    "name": "Controls",
+    "maps": [
+        {
+            "name": "Gameplay",
+            "id": "a1b2c3d4-0000-4000-8000-000000000001",
+            "actions": [
+                { "name": "move", "type": "Value", "id": "a1b2c3d4-0000-4000-8000-000000000011", "expectedControlType": "Vector2" },
+                { "name": "jump", "type": "Button", "id": "a1b2c3d4-0000-4000-8000-000000000012", "expectedControlType": "Button" },
+                { "name": "attack", "type": "Button", "id": "a1b2c3d4-0000-4000-8000-000000000013", "expectedControlType": "Button" },
+                { "name": "dash", "type": "Button", "id": "a1b2c3d4-0000-4000-8000-000000000014", "expectedControlType": "Button" },
+                { "name": "interact", "type": "Button", "id": "a1b2c3d4-0000-4000-8000-000000000015", "expectedControlType": "Button" },
+                { "name": "pause", "type": "Button", "id": "a1b2c3d4-0000-4000-8000-000000000016", "expectedControlType": "Button" },
+                { "name": "ability", "type": "Button", "id": "a1b2c3d4-0000-4000-8000-000000000017", "expectedControlType": "Button" }
+            ],
+            "bindings": [
+                {
+                    "name": "WASD", "id": "a1b2c3d4-0000-4000-8000-000000000021", "path": "2DVector(mode=1)",
+                    "interactions": "", "processors": "", "groups": "",
+                    "isComposite": true, "isPartOfComposite": false,
+                    "composite": {
+                        "up":    { "id": "a1b2c3d4-0000-4000-8000-000000000022", "path": "<Keyboard>/w", "isPartOfComposite": true },
+                        "down":  { "id": "a1b2c3d4-0000-4000-8000-000000000023", "path": "<Keyboard>/s", "isPartOfComposite": true },
+                        "left":  { "id": "a1b2c3d4-0000-4000-8000-000000000024", "path": "<Keyboard>/a", "isPartOfComposite": true },
+                        "right": { "id": "a1b2c3d4-0000-4000-8000-000000000025", "path": "<Keyboard>/d", "isPartOfComposite": true }
+                    }
+                },
+                { "name": "Arrows", "id": "a1b2c3d4-0000-4000-8000-000000000026", "path": "2DVector(mode=1)", "interactions": "", "processors": "", "groups": "", "isComposite": true, "isPartOfComposite": false,
+                  "composite": {
+                    "up":    { "id": "a1b2c3d4-0000-4000-8000-000000000027", "path": "<Keyboard>/upArrow", "isPartOfComposite": true },
+                    "down":  { "id": "a1b2c3d4-0000-4000-8000-000000000028", "path": "<Keyboard>/downArrow", "isPartOfComposite": true },
+                    "left":  { "id": "a1b2c3d4-0000-4000-8000-000000000029", "path": "<Keyboard>/leftArrow", "isPartOfComposite": true },
+                    "right": { "id": "a1b2c3d4-0000-4000-8000-000000000030", "path": "<Keyboard>/rightArrow", "isPartOfComposite": true }
+                  }
+                },
+                { "name": "GamepadStick", "id": "a1b2c3d4-0000-4000-8000-000000000031", "path": "<Gamepad>/leftStick", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "jump_keyboard", "id": "a1b2c3d4-0000-4000-8000-000000000041", "path": "<Keyboard>/space", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "jump_gamepad", "id": "a1b2c3d4-0000-4000-8000-000000000042", "path": "<Gamepad>/buttonSouth", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "attack_keyboard", "id": "a1b2c3d4-0000-4000-8000-000000000043", "path": "<Keyboard>/k", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "attack_mouse", "id": "a1b2c3d4-0000-4000-8000-000000000044", "path": "<Mouse>/leftButton", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "attack_gamepad", "id": "a1b2c3d4-0000-4000-8000-000000000045", "path": "<Gamepad>/buttonWest", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "dash_keyboard", "id": "a1b2c3d4-0000-4000-8000-000000000046", "path": "<Keyboard>/l", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "dash_shift", "id": "a1b2c3d4-0000-4000-8000-000000000047", "path": "<Keyboard>/leftShift", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "dash_gamepad", "id": "a1b2c3d4-0000-4000-8000-000000000048", "path": "<Gamepad>/buttonEast", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "interact_keyboard", "id": "a1b2c3d4-0000-4000-8000-000000000049", "path": "<Keyboard>/e", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "interact_gamepad", "id": "a1b2c3d4-0000-4000-8000-000000000050", "path": "<Gamepad>/buttonNorth", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "pause_keyboard", "id": "a1b2c3d4-0000-4000-8000-000000000051", "path": "<Keyboard>/escape", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "pause_p", "id": "a1b2c3d4-0000-4000-8000-000000000052", "path": "<Keyboard>/p", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "pause_gamepad", "id": "a1b2c3d4-0000-4000-8000-000000000053", "path": "<Gamepad>/start", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "ability_keyboard", "id": "a1b2c3d4-0000-4000-8000-000000000054", "path": "<Keyboard>/i", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false },
+                { "name": "ability_gamepad", "id": "a1b2c3d4-0000-4000-8000-000000000055", "path": "<Gamepad>/rightTrigger", "interactions": "", "processors": "", "groups": "", "isComposite": false, "isPartOfComposite": false }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
