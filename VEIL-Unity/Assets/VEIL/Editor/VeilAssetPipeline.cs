@@ -135,6 +135,14 @@ namespace VEIL.EditorTools
             settings.mipmapEnabled = false;
             settings.filterMode = FilterMode.Bilinear;
             importer.SetTextureSettings(settings);
+            importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings
+            {
+                name = "Android",
+                overridden = true,
+                maxTextureSize = 2048,
+                format = TextureImporterFormat.ASTC_6x6,
+                textureCompression = TextureImporterCompression.Compressed,
+            });
 
             var metas = new List<SpriteMetaData>();
             for (int row = 0; row < rows; row++)
@@ -167,6 +175,14 @@ namespace VEIL.EditorTools
             settings.mipmapEnabled = false;
             settings.filterMode = FilterMode.Bilinear;
             importer.SetTextureSettings(settings);
+            importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings
+            {
+                name = "Android",
+                overridden = true,
+                maxTextureSize = 2048,
+                format = TextureImporterFormat.ASTC_6x6,
+                textureCompression = TextureImporterCompression.Compressed,
+            });
             importer.SaveAndReimport();
         }
 

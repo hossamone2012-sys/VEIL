@@ -38,6 +38,7 @@ namespace VEIL.Core
             }
             _instance = this;
             DontDestroyOnLoad(gameObject);
+            VeilQuality.Apply();
 
             State = new GameStateMachine();
             SceneFlow = GetComponent<SceneFlow>();

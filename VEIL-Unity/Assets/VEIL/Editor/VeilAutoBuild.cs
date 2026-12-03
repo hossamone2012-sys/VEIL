@@ -25,6 +25,10 @@ namespace VEIL.EditorTools
             Debug.Log("VEIL: [1/6] project setup (layers, URP 2D pipeline)...");
             PlayerSettings.companyName = "HOSSAM KHALIL";
             PlayerSettings.productName = "VEIL";
+            PlayerSettings.colorSpace = ColorSpace.Linear;
+            QualitySettings.antiAliasing = 4;
+            QualitySettings.vSyncCount = 1;
+            QualitySettings.shadowDistance = 60f;
             VeilProjectSetup.ConfigurePhysicsLayers();
             VeilProjectSetup.CreateUrP2DPipeline();
 
