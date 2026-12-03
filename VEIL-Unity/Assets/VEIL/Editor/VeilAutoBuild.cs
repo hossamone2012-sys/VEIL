@@ -23,6 +23,8 @@ namespace VEIL.EditorTools
             if (!EnsureUrpDefine()) return;
 
             Debug.Log("VEIL: [1/6] project setup (layers, URP 2D pipeline)...");
+            PlayerSettings.companyName = "HOSSAM KHALIL";
+            PlayerSettings.productName = "VEIL";
             VeilProjectSetup.ConfigurePhysicsLayers();
             VeilProjectSetup.CreateUrP2DPipeline();
 

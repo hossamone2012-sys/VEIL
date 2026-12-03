@@ -10,7 +10,7 @@ namespace VEIL.Core
     /// Bootstrap singleton: owns the game state machine, input ticking, save system,
     /// scene flow and player lifecycle. Lives in the Bootstrap scene, DontDestroyOnLoad.
     /// </summary>
-    public class GameManager : MonoBehaviour
+    public partial class GameManager : MonoBehaviour
     {
         private static GameManager _instance;
         public static GameManager Instance => _instance;

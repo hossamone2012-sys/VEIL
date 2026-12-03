@@ -10,6 +10,7 @@ namespace VEIL.Camera
     public class CameraRig2D : MonoBehaviour
     {
         [SerializeField] private Transform target;
+        [SerializeField] private Transform secondaryTarget;
         [SerializeField] private Vector2 framingOffset = new Vector2(1.6f, 1.2f);
         [SerializeField] private float positionDamping = 0.35f;
         [SerializeField] private float maxLookAhead = 2.2f;
@@ -28,6 +29,13 @@ namespace VEIL.Camera
         {
             get => target;
             set => target = value;
+        }
+
+        /// <summary>Optional second follow target (co-op): camera frames the midpoint.</summary>
+        public Transform SecondaryTarget
+        {
+            get => secondaryTarget;
+            set => secondaryTarget = value;
         }
 
         private void OnEnable() => Core.CameraRig2DShaker.ShakeRequested += AddShake;
@@ -60,6 +68,10 @@ namespace VEIL.Camera
 
         private Vector3 ComputeDesired(Vector3 targetPos)
         {
+            if (secondaryTarget != null)
+            {
+                targetPos = (targetPos + secondaryTarget.position) * 0.5f;
+            }
             float vx = 0f;
             if (target != null && target.TryGetComponent(out Rigidbody2D rb)) vx = rb.linearVelocity.x;
             float lookahead = Mathf.Clamp(vx * 0.25f, -maxLookAhead, maxLookAhead);

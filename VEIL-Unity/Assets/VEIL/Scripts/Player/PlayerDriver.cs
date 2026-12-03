@@ -17,6 +17,12 @@ namespace VEIL.Player
             _combat = GetComponent<PlayerCombat>();
         }
 
+        private void Start()
+        {
+            if (GameManager.Instance != null)
+                GameManager.Instance.RegisterPlayer(_player);
+        }
+
         private void Update()
         {
             var state = GameManager.Instance != null ? GameManager.Instance.State : null;

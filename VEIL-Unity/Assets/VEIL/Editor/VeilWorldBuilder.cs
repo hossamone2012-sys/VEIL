@@ -165,9 +165,14 @@ namespace VEIL.EditorTools
             var canvasGo = CreateCanvas("TitleCanvas");
             CreateLabel(canvasGo.transform, "VEIL", 96, new Color(0.98f, 0.9f, 0.72f), new Vector2(0, 230));
             CreateLabel(canvasGo.transform, "a memory kept is not a life preserved", 22, new Color(0.6f, 0.66f, 0.77f), new Vector2(0, 158));
+            CreateLabel(canvasGo.transform, "Created by HOSSAM KHALIL - (c) 2026 HOSSAM KHALIL. All rights reserved.", 16,
+                new Color(0.5f, 0.55f, 0.65f), new Vector2(0, -390), TextAnchor.MiddleCenter, 1200);
 
             var newGame = CreateButton(canvasGo.transform, "NEW GAME", new Vector2(0, 80));
             var continueBtn = CreateButton(canvasGo.transform, "CONTINUE", new Vector2(0, 30));
+            var character = CreateButton(canvasGo.transform, "CHARACTER: HOSS - LIGHT-BEARER", new Vector2(330, 80));
+            character.GetComponent<RectTransform>().sizeDelta = new Vector2(580, 44);
+            character.gameObject.AddComponent<UI.CharacterSelectButton>();
             var host = CreateButton(canvasGo.transform, "PLAY WITH FRIEND — HOST", new Vector2(0, -20));
             var join = CreateButton(canvasGo.transform, "PLAY WITH FRIEND — JOIN", new Vector2(0, -70));
             var language = CreateButton(canvasGo.transform, "EN / عربي", new Vector2(0, -120));
@@ -225,13 +230,19 @@ namespace VEIL.EditorTools
             var player = (GameObject)PrefabUtility.InstantiatePrefab(
                 AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VEIL/Prefabs/Hoss.prefab"));
             player.transform.position = new Vector3(0f, 0.5f, 0f);
+            player.AddComponent<Gameplay.PlayerSpawn>().abdoPrefab =
+                AssetDatabase.LoadAssetAtPath<GameObject>("Assets/VEIL/Prefabs/Abdo.prefab");
 
             BuildCamera(spec, player);
             BuildInteractables(spec, arenaX, rng);
             BuildEnemies(spec, rng, arenaX);
             if (spec.boss != null) BuildBossArena(spec, arenaX);
 
+            BuildDialogue(spec);
             BuildHud(spec);
+            BuildPauseAndMap(spec);
+            BuildTouchOverlay();
+            if (spec.sceneName == "Prologue_LastLight") BuildIntroCinematic(player);
 
             EditorSceneManager.SaveScene(scene, $"{ScenesDir}/{spec.sceneName}.unity");
         }
@@ -561,6 +572,237 @@ namespace VEIL.EditorTools
             SetPrivateField(hud, "abilityLabel", ability);
             SetPrivateField(hud, "bossBar", slider);
             SetPrivateField(hud, "bossNameLabel", bossName);
+        }
+
+        // ---------- story / overlays ----------
+
+        private static void BuildDialogue(RegionSpec spec)
+        {
+            var canvasGo = CreateCanvas("DialogueCanvas");
+
+            var panel = new GameObject("Panel", typeof(Image));
+            panel.transform.SetParent(canvasGo.transform, false);
+            panel.GetComponent<Image>().color = new Color(0.03f, 0.05f, 0.1f, 0.92f);
+            var panelRect = panel.GetComponent<RectTransform>();
+            panelRect.anchorMin = new Vector2(0.5f, 0f);
+            panelRect.anchorMax = new Vector2(0.5f, 0f);
+            panelRect.anchoredPosition = new Vector2(0f, 130f);
+            panelRect.sizeDelta = new Vector2(1500, 220);
+
+            var speaker = new GameObject("Speaker", typeof(Text));
+            speaker.transform.SetParent(panel.transform, false);
+            var speakerText = speaker.GetComponent<Text>();
+            speakerText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            speakerText.fontSize = 26;
+            speakerText.color = new Color(0.98f, 0.9f, 0.72f);
+            speakerText.alignment = TextAnchor.UpperLeft;
+            var speakerRect = speakerText.rectTransform;
+            speakerRect.anchorMin = new Vector2(0f, 1f);
+            speakerRect.anchorMax = new Vector2(1f, 1f);
+            speakerRect.pivot = new Vector2(0.5f, 1f);
+            speakerRect.anchoredPosition = new Vector2(0f, -12f);
+            speakerRect.sizeDelta = new Vector2(-60, 34);
+
+            var body = new GameObject("Body", typeof(Text));
+            body.transform.SetParent(panel.transform, false);
+            var bodyText = body.GetComponent<Text>();
+            bodyText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            bodyText.fontSize = 24;
+            bodyText.color = new Color(0.85f, 0.9f, 1f);
+            bodyText.alignment = TextAnchor.UpperLeft;
+            var bodyRect = bodyText.rectTransform;
+            bodyRect.anchorMin = new Vector2(0f, 0f);
+            bodyRect.anchorMax = new Vector2(1f, 1f);
+            bodyRect.offsetMin = new Vector2(30, 14);
+            bodyRect.offsetMax = new Vector2(-30, -48);
+
+            var dialogue = panel.AddComponent<UI.DialogueUI>();
+            var so = new SerializedObject(dialogue);
+            so.FindProperty("speakerLabel").objectReferenceValue = speakerText;
+            so.FindProperty("bodyLabel").objectReferenceValue = bodyText;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            for (int i = 0; i < 2; i++)
+            {
+                var trigger = new GameObject($"Story_{i}", typeof(BoxCollider2D), typeof(Gameplay.DialogueTrigger));
+                trigger.transform.position = new Vector3(spec.length * (0.25f + i * 0.35f), 2f, 0f);
+                var box = trigger.GetComponent<BoxCollider2D>();
+                box.size = new Vector2(3f, 10f);
+                box.isTrigger = true;
+                var dt = trigger.GetComponent<Gameplay.DialogueTrigger>();
+                var dtSo = new SerializedObject(dt);
+                dtSo.FindProperty("regionId").stringValue = spec.sceneName;
+                dtSo.FindProperty("firstLine").intValue = i * 2;
+                dtSo.FindProperty("lineCount").intValue = 2;
+                dtSo.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        private static void BuildPauseAndMap(RegionSpec spec)
+        {
+            var canvasGo = CreateCanvas("PauseCanvas");
+            canvasGo.SetActive(false);
+
+            var backdrop = new GameObject("Backdrop", typeof(Image));
+            backdrop.transform.SetParent(canvasGo.transform, false);
+            backdrop.GetComponent<Image>().color = new Color(0.02f, 0.03f, 0.07f, 0.88f);
+            var backdropRect = backdrop.GetComponent<RectTransform>();
+            backdropRect.anchorMin = Vector2.zero;
+            backdropRect.anchorMax = Vector2.one;
+            backdropRect.offsetMin = Vector2.zero;
+            backdropRect.offsetMax = Vector2.zero;
+
+            CreateLabel(canvasGo.transform, "PAUSED", 56, new Color(0.95f, 0.92f, 0.8f), new Vector2(0, 220));
+
+            var mapPanel = new GameObject("MapPanel", typeof(Image));
+            mapPanel.transform.SetParent(canvasGo.transform, false);
+            mapPanel.GetComponent<Image>().color = new Color(0.04f, 0.07f, 0.13f, 0.95f);
+            var mapRect = mapPanel.GetComponent<RectTransform>();
+            mapRect.anchoredPosition = new Vector2(640, 0);
+            mapRect.sizeDelta = new Vector2(560, 700);
+            var mapList = CreateLabel(mapPanel.transform, "", 24, new Color(0.8f, 0.88f, 1f), new Vector2(0, -20), TextAnchor.UpperLeft, 520);
+            var mapScreen = mapPanel.AddComponent<UI.MapScreen>();
+            var mapSo = new SerializedObject(mapScreen);
+            mapSo.FindProperty("listLabel").objectReferenceValue = mapList;
+            mapSo.ApplyModifiedPropertiesWithoutUndo();
+            mapPanel.SetActive(false);
+
+            var resume = CreateButton(canvasGo.transform, "RESUME", new Vector2(0, 110));
+            var respawn = CreateButton(canvasGo.transform, "BACK TO CHECKPOINT", new Vector2(0, 55));
+            var map = CreateButton(canvasGo.transform, "MAP", new Vector2(0, 0));
+            var title = CreateButton(canvasGo.transform, "TITLE SCREEN", new Vector2(0, -55));
+            var quit = CreateButton(canvasGo.transform, "QUIT GAME", new Vector2(0, -110));
+
+            var pause = canvasGo.AddComponent<UI.PauseMenu>();
+            SetPrivateField(pause, "resumeButton", resume);
+            SetPrivateField(pause, "respawnButton", respawn);
+            SetPrivateField(pause, "titleButton", title);
+            SetPrivateField(pause, "quitButton", quit);
+
+            map.onClick.AddListener(() =>
+            {
+                bool show = !mapPanel.activeSelf;
+                mapPanel.SetActive(show);
+                if (show) mapScreen.Refresh();
+            });
+        }
+
+        private static void BuildTouchOverlay()
+        {
+            var canvasGo = CreateCanvas("TouchCanvas");
+            var touch = canvasGo.AddComponent<UI.TouchControls>();
+
+            var joystick = new GameObject("Joystick", typeof(Image));
+            joystick.transform.SetParent(canvasGo.transform, false);
+            joystick.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.12f);
+            var joystickRect = joystick.GetComponent<RectTransform>();
+            joystickRect.anchorMin = new Vector2(0f, 0f);
+            joystickRect.anchorMax = new Vector2(0f, 0f);
+            joystickRect.pivot = new Vector2(0.5f, 0.5f);
+            joystickRect.anchoredPosition = new Vector2(230, 200);
+            joystickRect.sizeDelta = new Vector2(220, 220);
+
+            var knob = new GameObject("Knob", typeof(Image));
+            knob.transform.SetParent(joystick.transform, false);
+            knob.GetComponent<Image>().color = new Color(0.7f, 0.9f, 1f, 0.35f);
+            var knobRect = knob.GetComponent<RectTransform>();
+            knobRect.sizeDelta = new Vector2(90, 90);
+
+            var joyEvent = joystick.AddComponent<UnityEngine.EventSystems.EventTrigger>();
+            var dragEntry = new UnityEngine.EventSystems.EventTrigger.Entry
+                { eventID = UnityEngine.EventSystems.EventTriggerType.Drag };
+            dragEntry.callback.AddListener(data => touch.OnJoystickDrag(data));
+            joyEvent.triggers.Add(dragEntry);
+            var endEntry = new UnityEngine.EventSystems.EventTrigger.Entry
+                { eventID = UnityEngine.EventSystems.EventTriggerType.EndDrag };
+            endEntry.callback.AddListener(data => touch.OnJoystickRelease(data));
+            joyEvent.triggers.Add(endEntry);
+
+            string[] actions = { "jump", "attack", "dash", "ability", "interact" };
+            Vector2[] positions =
+            {
+                new Vector2(-190, 250), new Vector2(-300, 150), new Vector2(-90, 150),
+                new Vector2(-190, 60), new Vector2(-360, 260)
+            };
+            for (int i = 0; i < actions.Length; i++)
+            {
+                var btn = CreateTouchButton(canvasGo.transform, actions[i].ToUpperInvariant(), positions[i]);
+                string action = actions[i];
+                var pressEntry = new UnityEngine.EventSystems.EventTrigger.Entry
+                    { eventID = UnityEngine.EventSystems.EventTriggerType.PointerDown };
+                pressEntry.callback.AddListener(_ => touch.OnButtonPress(action));
+                var releaseEntry = new UnityEngine.EventSystems.EventTrigger.Entry
+                    { eventID = UnityEngine.EventSystems.EventTriggerType.PointerUp };
+                releaseEntry.callback.AddListener(_ => touch.OnButtonRelease(action));
+                btn.triggers.Add(pressEntry);
+                btn.triggers.Add(releaseEntry);
+            }
+
+            var so = new SerializedObject(touch);
+            so.FindProperty("joystickRoot").objectReferenceValue = joystickRect;
+            so.FindProperty("joystickKnob").objectReferenceValue = knobRect;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            canvasGo.SetActive(false);
+        }
+
+        private static UnityEngine.EventSystems.EventTrigger CreateTouchButton(Transform parent,
+            string text, Vector2 pos)
+        {
+            var go = new GameObject("Touch_" + text, typeof(Image), typeof(UnityEngine.EventSystems.EventTrigger));
+            go.transform.SetParent(parent, false);
+            go.GetComponent<Image>().color = new Color(0.1f, 0.2f, 0.3f, 0.5f);
+            var rect = go.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(1f, 0f);
+            rect.anchorMax = new Vector2(1f, 0f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = pos;
+            rect.sizeDelta = new Vector2(150, 150);
+
+            var labelGo = new GameObject("Text", typeof(Text));
+            labelGo.transform.SetParent(go.transform, false);
+            var label = labelGo.GetComponent<Text>();
+            label.text = text;
+            label.color = new Color(0.85f, 0.95f, 1f, 0.8f);
+            label.alignment = TextAnchor.MiddleCenter;
+            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.fontSize = 20;
+            var lrect = label.rectTransform;
+            lrect.anchorMin = Vector2.zero;
+            lrect.anchorMax = Vector2.one;
+            lrect.offsetMin = Vector2.zero;
+            lrect.offsetMax = Vector2.zero;
+            return go.GetComponent<UnityEngine.EventSystems.EventTrigger>();
+        }
+
+        private static void BuildIntroCinematic(GameObject player)
+        {
+            var canvasGo = CreateCanvas("CinematicCanvas");
+            var group = canvasGo.AddComponent<CanvasGroup>();
+            group.alpha = 0f;
+
+            var backdrop = new GameObject("Backdrop", typeof(Image));
+            backdrop.transform.SetParent(canvasGo.transform, false);
+            backdrop.GetComponent<Image>().color = new Color(0.01f, 0.02f, 0.05f, 1f);
+            var backdropRect = backdrop.GetComponent<RectTransform>();
+            backdropRect.anchorMin = Vector2.zero;
+            backdropRect.anchorMax = Vector2.one;
+            backdropRect.offsetMin = Vector2.zero;
+            backdropRect.offsetMax = Vector2.zero;
+            backdrop.transform.SetSiblingIndex(0);
+
+            CreateLabel(canvasGo.transform, "", 40, new Color(0.9f, 0.93f, 1f), Vector2.zero, TextAnchor.MiddleCenter, 1400);
+            var card = canvasGo.GetComponentInChildren<Text>();
+
+            var cinematic = canvasGo.AddComponent<Core.IntroCinematic>();
+            var so = new SerializedObject(cinematic);
+            so.FindProperty("cardLabel").objectReferenceValue = card;
+            so.FindProperty("canvasGroup").objectReferenceValue = group;
+            var targets = so.FindProperty("controlTargets");
+            targets.arraySize = 2;
+            targets.GetArrayElementAtIndex(0).objectReferenceValue = player.GetComponent<Player.PlayerDriver>();
+            targets.GetArrayElementAtIndex(1).objectReferenceValue = player.GetComponent<Player.PlayerCombat>();
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // ---------- shared UI helpers ----------
