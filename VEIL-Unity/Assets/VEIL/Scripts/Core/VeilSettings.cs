@@ -26,6 +26,8 @@ namespace VEIL.Core
         public static float SfxVolume { get; private set; } = 1f;
         public static bool Fullscreen { get; private set; } = true;
         public static bool CameraShakeEnabled { get; private set; } = true;
+        public static float TouchOpacity { get; private set; } = 0.8f;
+        public static float TouchScale { get; private set; } = 1f;
 
         /// <summary>Raised after any setting changes and is applied.</summary>
         public static event Action SettingsChanged;
@@ -49,6 +51,8 @@ namespace VEIL.Core
             SfxVolume = PlayerPrefs.GetFloat(Prefix + "sfx", 1f);
             Fullscreen = PlayerPrefs.GetInt(Prefix + "fullscreen", 1) == 1;
             CameraShakeEnabled = PlayerPrefs.GetInt(Prefix + "shake", 1) == 1;
+            TouchOpacity = Mathf.Clamp(PlayerPrefs.GetFloat(Prefix + "touchOpacity", 0.8f), 0.25f, 1f);
+            TouchScale = Mathf.Clamp(PlayerPrefs.GetFloat(Prefix + "touchScale", 1f), 0.7f, 1.6f);
         }
 
         public static void SetQuality(VeilQualityPreset value)
@@ -87,6 +91,18 @@ namespace VEIL.Core
             SaveAndApply();
         }
 
+        public static void SetTouchOpacity(float value)
+        {
+            TouchOpacity = Mathf.Clamp(value, 0.25f, 1f);
+            SaveAndApply();
+        }
+
+        public static void SetTouchScale(float value)
+        {
+            TouchScale = Mathf.Clamp(value, 0.7f, 1.6f);
+            SaveAndApply();
+        }
+
         /// <summary>Applies current settings to the engine. Idempotent, safe to call repeatedly.</summary>
         public static void Apply()
         {
@@ -111,6 +127,8 @@ namespace VEIL.Core
             PlayerPrefs.SetFloat(Prefix + "sfx", SfxVolume);
             PlayerPrefs.SetInt(Prefix + "fullscreen", Fullscreen ? 1 : 0);
             PlayerPrefs.SetInt(Prefix + "shake", CameraShakeEnabled ? 1 : 0);
+            PlayerPrefs.SetFloat(Prefix + "touchOpacity", TouchOpacity);
+            PlayerPrefs.SetFloat(Prefix + "touchScale", TouchScale);
             PlayerPrefs.Save();
             Apply();
             SettingsChanged?.Invoke();
