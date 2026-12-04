@@ -13,6 +13,8 @@ namespace VEIL.Camera
         [SerializeField] private Transform secondaryTarget;
         [SerializeField] private Vector2 framingOffset = new Vector2(1.6f, 1.2f);
         [SerializeField] private float positionDamping = 0.35f;
+        [SerializeField] private float verticalDamping = 0.7f;
+        [SerializeField] private float verticalDeadZone = 0.85f;
         [SerializeField] private float maxLookAhead = 2.2f;
         [SerializeField] private float shakeRecovery = 1.4f;
 
@@ -21,9 +23,12 @@ namespace VEIL.Camera
 
         private UnityEngine.Camera _camera;
         private Vector3 _velocity;
+        private Vector3 _velocityY;
         private Vector3 _desired;
         private float _trauma;
         private float _frozenTimer;
+        private float _impactOffset;
+        private float _impactVelocity;
 
         public Transform Target
         {
@@ -38,8 +43,17 @@ namespace VEIL.Camera
             set => secondaryTarget = value;
         }
 
-        private void OnEnable() => Core.CameraRig2DShaker.ShakeRequested += AddShake;
-        private void OnDisable() => Core.CameraRig2DShaker.ShakeRequested -= AddShake;
+        private void OnEnable()
+        {
+            Core.CameraRig2DShaker.ShakeRequested += AddShake;
+            Core.CameraRig2DShaker.ImpactRequested += AddImpact;
+        }
+
+        private void OnDisable()
+        {
+            Core.CameraRig2DShaker.ShakeRequested -= AddShake;
+            Core.CameraRig2DShaker.ImpactRequested -= AddImpact;
+        }
 
         private void Awake()
         {
@@ -67,6 +81,13 @@ namespace VEIL.Camera
 
         public void Freeze(float seconds) => _frozenTimer = seconds;
 
+        /// <summary>Short vertical framing dip (landing feel) without full-screen shake.</summary>
+        private void AddImpact(float strength)
+        {
+            if (!Core.VeilSettings.CameraShakeEnabled) return;
+            _impactVelocity -= strength;
+        }
+
         private Vector3 ComputeDesired(Vector3 targetPos)
         {
             if (secondaryTarget != null)
@@ -91,8 +112,20 @@ namespace VEIL.Camera
             }
             _desired = ComputeDesired(target.position);
             Vector3 current = transform.position;
-            Vector3 smoothed = Vector3.SmoothDamp(new Vector3(current.x, current.y, 0f),
-                new Vector3(_desired.x, _desired.y, 0f), ref _velocity, Mathf.Max(0.01f, positionDamping));
+
+            float smoothedX = Mathf.SmoothDamp(current.x, _desired.x, ref _velocity.x, Mathf.Max(0.01f, positionDamping));
+
+            float verticalDelta = _desired.y - current.y;
+            float verticalGoal = Mathf.Abs(verticalDelta) > verticalDeadZone
+                ? _desired.y - Mathf.Sign(verticalDelta) * verticalDeadZone
+                : current.y;
+            float smoothedY = Mathf.SmoothDamp(current.y, verticalGoal, ref _velocityY.y, Mathf.Max(0.01f, verticalDamping));
+
+            _impactVelocity += -_impactOffset * 34f * Time.deltaTime;
+            _impactVelocity *= Mathf.Clamp01(1f - 9f * Time.deltaTime);
+            _impactOffset += _impactVelocity * Time.deltaTime;
+
+            Vector3 smoothed = new Vector3(smoothedX, smoothedY + _impactOffset, 0f);
 
             if (_trauma > 0f)
             {

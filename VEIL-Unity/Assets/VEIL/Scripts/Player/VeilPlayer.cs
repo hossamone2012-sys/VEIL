@@ -183,6 +183,7 @@ namespace VEIL.Player
             Gameplay.VfxPool.Play("vfx_dust", transform.position + Vector3.down * 0.45f,
                 new Color(0.85f, 0.88f, 0.95f, 0.9f), 0.8f, 5, 12f);
             Audio.VeilAudioManager.Play("land");
+            Core.CameraRig2DShaker.RequestImpact(_body.linearVelocity.y < -18f ? 0.34f : 0.16f);
         }
 
         private void OnDashedVfx()

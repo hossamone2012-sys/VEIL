@@ -77,6 +77,9 @@ namespace VEIL.Bosses
             Audio.VeilAudioManager.Play("boss_roar", transform.position);
             Audio.VeilMusicDirector.Instance?.PlayBoss(BossMusicName);
             PhaseEntered?.Invoke(PhaseIndex);
+            var sprite = GetComponentInChildren<SpriteRenderer>();
+            if (sprite != null) Core.VeilTweens.PunchScale(sprite, 0.22f, 0.9f);
+            Core.CameraRig2DShaker.Request(0.4f);
         }
 
         /// <summary>Prefab-derived music key (e.g. "DrownedChoir(Clone)" → "DrownedChoir").</summary>
@@ -176,6 +179,13 @@ namespace VEIL.Bosses
             Engaged = false;
             Body.linearVelocity = Vector2.zero;
             Audio.VeilAudioManager.Play("boss_defeat", transform.position);
+            var sprite = GetComponentInChildren<SpriteRenderer>();
+            if (sprite != null)
+            {
+                Core.VeilTweens.Flash(sprite, new Color(0.9f, 0.97f, 1f, 1f), 1.1f);
+                Core.VeilTweens.PunchScale(sprite, 0.3f, 1.2f);
+            }
+            Core.CameraRig2DShaker.Request(0.55f);
             string sceneName = Core.GameManager.Instance != null && Core.GameManager.Instance.SceneFlow != null
                 ? Core.GameManager.Instance.SceneFlow.CurrentSceneName : null;
             var node = World.VeilRoomGraph.Get(sceneName);
