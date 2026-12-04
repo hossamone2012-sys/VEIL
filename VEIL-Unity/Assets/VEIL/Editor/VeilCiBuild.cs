@@ -164,15 +164,17 @@ namespace VEIL.EditorTools
         }
 
         /// <summary>
-        /// Play Store requires 64-bit: force IL2CPP + ARM64 and log the resolved
+        /// Builds a universal APK (ARMv7 + ARM64) so HyperOS/MIUI 32-bit-userland
+        /// devices and 64-bit devices both install, and logs the resolved
         /// configuration so CI logs prove which backend/architecture shipped.
         /// </summary>
         private static void ConfigureAndroidPlayerSettings()
         {
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
-            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64;
+            PlayerSettings.Android.bundleVersionCode = 2;
             Debug.Log($"VEIL CI: Android backend={PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android)} " +
-                      $"architectures={PlayerSettings.Android.targetArchitectures}");
+                      $"architectures={PlayerSettings.Android.targetArchitectures} versionCode={PlayerSettings.Android.bundleVersionCode}");
         }
 
         private static void EnableUrpDefineForAllTargets()
