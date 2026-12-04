@@ -38,6 +38,7 @@ namespace VEIL.Core
             }
             _instance = this;
             if (Application.isPlaying) DontDestroyOnLoad(gameObject);
+            EnsureEventSystem();
             VeilSettings.Apply();
 
             State = new GameStateMachine();
@@ -55,6 +56,16 @@ namespace VEIL.Core
         private void Start()
         {
             State.SetState(GameStateId.Title);
+        }
+
+        private static void EnsureEventSystem()
+        {
+            if (UnityEngine.EventSystems.EventSystem.current != null) return;
+            var go = new GameObject("EventSystem (auto)");
+            go.AddComponent<UnityEngine.EventSystems.EventSystem>();
+            go.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
+            UnityEngine.Object.DontDestroyOnLoad(go);
+            UnityEngine.Debug.Log("VEIL: created runtime EventSystem fallback — UI input guaranteed");
         }
 
         private void Update()
